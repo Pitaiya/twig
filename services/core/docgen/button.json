@@ -1,0 +1,129 @@
+{
+  "components": {
+    "button": {
+      "id": "button",
+      "path": "./src/components/button.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "Button",
+        "filePath": "src/components/button.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"md\" | \"sm\" | \"icon\" | \"icon-sm\" | null | undefined"
+            },
+            "description": "",
+            "defaultValue": null
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/button.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows a spinner and blocks the button while the action runs.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/button.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"ghost\" | \"danger\" | null | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"md\" | \"sm\" | \"icon\" | \"icon-sm\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"md\" | \"sm\" | \"icon\" | \"icon-sm\" | null | undefined"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Shows a spinner and blocks the button while the action runs.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

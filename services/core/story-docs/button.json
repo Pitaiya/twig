@@ -1,0 +1,264 @@
+{
+  "components": {
+    "button": {
+      "id": "button",
+      "name": "Button",
+      "path": "./src/components/button.stories.tsx",
+      "import": "import { Button } from '@twig/ui';\nimport { Plus, Trash2 } from 'lucide-react';",
+      "stories": {
+        "button--primary": {
+          "id": "button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Button>Salvar</Button>;",
+          "template": [
+            "const Primary = () => <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Salvar"
+            },
+            "</Button>;"
+          ]
+        },
+        "button--secondary": {
+          "id": "button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => <Button variant=\"secondary\">Salvar</Button>;",
+          "template": [
+            "const Secondary = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"secondary\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Salvar"
+            },
+            "</Button>;"
+          ]
+        },
+        "button--ghost": {
+          "id": "button--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <Button variant=\"ghost\">Salvar</Button>;",
+          "template": [
+            "const Ghost = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"ghost\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Salvar"
+            },
+            "</Button>;"
+          ]
+        },
+        "button--danger": {
+          "id": "button--danger",
+          "name": "Danger",
+          "snippet": "const Danger = () => <Button variant=\"danger\">Apagar</Button>;",
+          "template": [
+            "const Danger = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"danger\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Apagar"
+            },
+            "</Button>;"
+          ]
+        },
+        "button--disabled": {
+          "id": "button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button disabled>Salvar</Button>;",
+          "template": [
+            "const Disabled = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Salvar"
+            },
+            "</Button>;"
+          ]
+        },
+        "button--loading": {
+          "id": "button--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <Button loading>Salvando</Button>;",
+          "template": [
+            "const Loading = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "loading",
+              "text": " loading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "loading",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Salvando"
+            },
+            "</Button>;"
+          ]
+        },
+        "button--with-icon": {
+          "id": "button--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => (\n  <Button>\n    <>\n      <Plus strokeWidth={2.25} aria-hidden />\n      Registrar dívida\n    </>\n  </Button>\n);",
+          "template": [
+            "const WithIcon = () => (\n  <Button",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n      <Plus strokeWidth={2.25} aria-hidden />\n      Registrar dívida\n    </>",
+              "space": "\n    "
+            },
+            "\n  </Button>\n);"
+          ]
+        },
+        "button--compact": {
+          "id": "button--compact",
+          "name": "Compact",
+          "snippet": "const Compact = () => (\n  <div className=\"flex items-center gap-3\">\n    <Button size=\"sm\">Nova dívida</Button>\n    <Button size=\"sm\" variant=\"secondary\">\n      Filtrar\n    </Button>\n    <Button size=\"sm\" variant=\"ghost\">\n      Editar\n    </Button>\n    <Button size=\"icon-sm\" variant=\"ghost\" aria-label=\"Apagar\">\n      <Trash2 strokeWidth={2.25} aria-hidden />\n    </Button>\n  </div>\n);",
+          "template": [
+            "const Compact = () => (\n  <div className=\"flex items-center gap-3\">\n    <Button size=\"sm\">Nova dívida</Button>\n    <Button size=\"sm\" variant=\"secondary\">\n      Filtrar\n    </Button>\n    <Button size=\"sm\" variant=\"ghost\">\n      Editar\n    </Button>\n    <Button size=\"icon-sm\" variant=\"ghost\" aria-label=\"Apagar\">\n      <Trash2 strokeWidth={2.25} aria-hidden />\n    </Button>\n  </div>\n);"
+          ]
+        },
+        "button--link": {
+          "id": "button--link",
+          "name": "Link",
+          "snippet": "const Link = () => <Button asChild><a href=\"#destino\">Abrir</a></Button>;",
+          "template": [
+            "const Link = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "asChild",
+              "text": " asChild",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "asChild",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<a href=\"#destino\">Abrir</a>"
+            },
+            "</Button>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

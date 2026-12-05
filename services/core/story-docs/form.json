@@ -1,0 +1,29 @@
+{
+  "components": {
+    "form": {
+      "id": "form",
+      "name": "Form",
+      "path": "./src/components/form.stories.tsx",
+      "import": "import { Checkbox, Input, Label, Select, Textarea } from '@twig/ui';",
+      "stories": {
+        "form--fields": {
+          "id": "form--fields",
+          "name": "Fields",
+          "snippet": "const Fields = () => (\n  <form className=\"flex max-w-sm flex-col gap-3\">\n    <Label htmlFor=\"email\">E-mail</Label>\n    <Input id=\"email\" type=\"email\" placeholder=\"voce@empresa.com\" />\n    <Label htmlFor=\"notes\">Notas</Label>\n    <Textarea id=\"notes\" />\n    <Label htmlFor=\"level\">Criticidade</Label>\n    <Select id=\"level\" defaultValue=\"medium\">\n      <option value=\"low\">low</option>\n      <option value=\"medium\">medium</option>\n    </Select>\n    <div className=\"flex items-center gap-2\">\n      <Checkbox id=\"show\" defaultChecked />\n      <Label htmlFor=\"show\">Mostrar</Label>\n    </div>\n  </form>\n);",
+          "template": [
+            "const Fields = () => (\n  <form className=\"flex max-w-sm flex-col gap-3\">\n    <Label htmlFor=\"email\">E-mail</Label>\n    <Input id=\"email\" type=\"email\" placeholder=\"voce@empresa.com\" />\n    <Label htmlFor=\"notes\">Notas</Label>\n    <Textarea id=\"notes\" />\n    <Label htmlFor=\"level\">Criticidade</Label>\n    <Select id=\"level\" defaultValue=\"medium\">\n      <option value=\"low\">low</option>\n      <option value=\"medium\">medium</option>\n    </Select>\n    <div className=\"flex items-center gap-2\">\n      <Checkbox id=\"show\" defaultChecked />\n      <Label htmlFor=\"show\">Mostrar</Label>\n    </div>\n  </form>\n);"
+          ]
+        },
+        "form--invalid": {
+          "id": "form--invalid",
+          "name": "Invalid",
+          "snippet": "const Invalid = () => <Input aria-label=\"E-mail\" aria-invalid defaultValue=\"errado\" />;",
+          "template": [
+            "const Invalid = () => <Input aria-label=\"E-mail\" aria-invalid defaultValue=\"errado\" />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,14 @@
+{
+  "components": {
+    "feedback": {
+      "id": "feedback",
+      "path": "./src/components/feedback.stories.tsx",
+      "name": "Feedback",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/components/feedback.stories.tsx: (7:0)\n> 7 | const meta = { title: 'Feedback' } satisfies Meta\n    | ^\n\n./src/components/feedback.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\n\nimport { Alert } from './alert'\nimport { Badge } from './badge'\nimport { Card, CardTitle } from './card'\n\nconst meta = { title: 'Feedback' } satisfies Meta\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Criticality: Story = {\n  render: () => (\n    <div className=\"flex gap-2\">\n      {(['neutral', 'success', 'low', 'medium', 'high', 'critical'] as const).map((tone) => (\n        <Badge key={tone} tone={tone}>\n          {tone}\n        </Badge>\n      ))}\n    </div>\n  )\n}\n\nexport const Messages: Story = {\n  render: () => (\n    <Card className=\"flex max-w-md flex-col gap-2\">\n      <CardTitle>Avisos</CardTitle>\n      <Alert>Os dados vêm do último scan.</Alert>\n      <Alert tone=\"success\">Salvo.</Alert>\n      <Alert tone=\"warning\">Duas dívidas são críticas.</Alert>\n      <Alert tone=\"error\">Não foi possível salvar.</Alert>\n    </Card>\n  )\n}\n"
+      }
+    }
+  }
+}

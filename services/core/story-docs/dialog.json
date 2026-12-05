@@ -1,0 +1,74 @@
+{
+  "components": {
+    "dialog": {
+      "id": "dialog",
+      "name": "Dialog",
+      "path": "./src/components/dialog.stories.tsx",
+      "import": "import { Button, Dialog, DialogActions } from '@twig/ui';",
+      "stories": {
+        "dialog--open": {
+          "id": "dialog--open",
+          "name": "Open",
+          "snippet": "const Open = () => (\n  <Dialog\n    open\n    onOpenChange={() => {}}\n    title=\"O arquivo mudou\"\n    description=\"Ele foi alterado no disco desde que você abriu.\"\n    closeLabel=\"Fechar\"\n  >\n    <DialogActions>\n      <Button variant=\"secondary\">Cancelar</Button>\n      <Button>Entendi</Button>\n    </DialogActions>\n  </Dialog>\n);",
+          "template": [
+            "const Open = () => (\n  <Dialog",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n    open",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n    onOpenChange={() => {}}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"O arquivo mudou\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Ele foi alterado no disco desde que você abriu.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeLabel",
+              "text": "\n    closeLabel=\"Fechar\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onOpenChange",
+                "title",
+                "description",
+                "closeLabel",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <DialogActions>\n      <Button variant=\"secondary\">Cancelar</Button>\n      <Button>Entendi</Button>\n    </DialogActions>",
+              "space": "\n    "
+            },
+            "\n  </Dialog>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

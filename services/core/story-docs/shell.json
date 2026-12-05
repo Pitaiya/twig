@@ -1,0 +1,21 @@
+{
+  "components": {
+    "shell": {
+      "id": "shell",
+      "name": "Shell",
+      "path": "./src/components/shell.stories.tsx",
+      "import": "import { AppShell, Count } from '@twig/ui';\nimport { FileText, ListChecks } from 'lucide-react';",
+      "stories": {
+        "shell--pages": {
+          "id": "shell--pages",
+          "name": "Pages",
+          "snippet": "const Pages = () => (\n  <AppShell\n    name=\"Twig\"\n    navigation={\n      <>\n        <a href=\"#debts\" className={navigationLink} aria-current=\"page\">\n          <ListChecks strokeWidth={2.25} aria-hidden />\n          Dívidas\n          <Count className=\"ml-auto\">18</Count>\n        </a>\n        <a href=\"#notes\" className={navigationLink}>\n          <FileText strokeWidth={2.25} aria-hidden />\n          Notas\n        </a>\n      </>\n    }\n  >\n    <h1 className=\"p-8 text-heading font-extrabold\">Dívidas</h1>\n  </AppShell>\n);",
+          "template": [
+            "const Pages = () => (\n  <AppShell\n    name=\"Twig\"\n    navigation={\n      <>\n        <a href=\"#debts\" className={navigationLink} aria-current=\"page\">\n          <ListChecks strokeWidth={2.25} aria-hidden />\n          Dívidas\n          <Count className=\"ml-auto\">18</Count>\n        </a>\n        <a href=\"#notes\" className={navigationLink}>\n          <FileText strokeWidth={2.25} aria-hidden />\n          Notas\n        </a>\n      </>\n    }\n  >\n    <h1 className=\"p-8 text-heading font-extrabold\">Dívidas</h1>\n  </AppShell>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

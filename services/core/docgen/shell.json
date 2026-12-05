@@ -1,0 +1,14 @@
+{
+  "components": {
+    "shell": {
+      "id": "shell",
+      "path": "./src/components/shell.stories.tsx",
+      "name": "Shell",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nsrc/components/shell.stories.tsx: (7:0)\n> 7 | const meta = { title: 'Shell' } satisfies Meta\n    | ^\n\n./src/components/shell.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { FileText, ListChecks } from 'lucide-react'\n\nimport { AppShell, navigationLink } from './app-shell'\nimport { Count } from './badge'\n\nconst meta = { title: 'Shell' } satisfies Meta\n\nexport default meta\ntype Story = StoryObj<typeof meta>\n\nexport const Pages: Story = {\n  render: () => (\n    <AppShell\n      name=\"Twig\"\n      navigation={\n        <>\n          <a href=\"#debts\" className={navigationLink} aria-current=\"page\">\n            <ListChecks strokeWidth={2.25} aria-hidden />\n            Dívidas\n            <Count className=\"ml-auto\">18</Count>\n          </a>\n          <a href=\"#notes\" className={navigationLink}>\n            <FileText strokeWidth={2.25} aria-hidden />\n            Notas\n          </a>\n        </>\n      }\n    >\n      <h1 className=\"p-8 text-heading font-extrabold\">Dívidas</h1>\n    </AppShell>\n  )\n}\n"
+      }
+    }
+  }
+}

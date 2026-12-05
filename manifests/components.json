@@ -1,0 +1,69 @@
+{
+  "v": 1,
+  "components": {
+    "button": {
+      "id": "button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/button.json#/components/button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/button.json#/components/button"
+      }
+    },
+    "dialog": {
+      "id": "dialog",
+      "name": "Dialog",
+      "docgen": {
+        "$ref": "../services/core/docgen/dialog.json#/components/dialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/dialog.json#/components/dialog"
+      }
+    },
+    "display": {
+      "id": "display",
+      "name": "Display",
+      "docgen": {
+        "$ref": "../services/core/docgen/display.json#/components/display"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/display.json#/components/display"
+      }
+    },
+    "feedback": {
+      "id": "feedback",
+      "name": "Feedback",
+      "docgen": {
+        "$ref": "../services/core/docgen/feedback.json#/components/feedback"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/feedback.json#/components/feedback"
+      }
+    },
+    "form": {
+      "id": "form",
+      "name": "Form",
+      "docgen": {
+        "$ref": "../services/core/docgen/form.json#/components/form"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/form.json#/components/form"
+      }
+    },
+    "shell": {
+      "id": "shell",
+      "name": "Shell",
+      "docgen": {
+        "$ref": "../services/core/docgen/shell.json#/components/shell"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/shell.json#/components/shell"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

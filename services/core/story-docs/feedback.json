@@ -1,0 +1,29 @@
+{
+  "components": {
+    "feedback": {
+      "id": "feedback",
+      "name": "Feedback",
+      "path": "./src/components/feedback.stories.tsx",
+      "import": "import { Alert, Badge, Card, CardTitle } from '@twig/ui';",
+      "stories": {
+        "feedback--criticality": {
+          "id": "feedback--criticality",
+          "name": "Criticality",
+          "snippet": "const Criticality = () => (\n  <div className=\"flex gap-2\">\n    {(['neutral', 'success', 'low', 'medium', 'high', 'critical'] as const).map((tone) => (\n      <Badge key={tone} tone={tone}>\n        {tone}\n      </Badge>\n    ))}\n  </div>\n);",
+          "template": [
+            "const Criticality = () => (\n  <div className=\"flex gap-2\">\n    {(['neutral', 'success', 'low', 'medium', 'high', 'critical'] as const).map((tone) => (\n      <Badge key={tone} tone={tone}>\n        {tone}\n      </Badge>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "feedback--messages": {
+          "id": "feedback--messages",
+          "name": "Messages",
+          "snippet": "const Messages = () => (\n  <Card className=\"flex max-w-md flex-col gap-2\">\n    <CardTitle>Avisos</CardTitle>\n    <Alert>Os dados vêm do último scan.</Alert>\n    <Alert tone=\"success\">Salvo.</Alert>\n    <Alert tone=\"warning\">Duas dívidas são críticas.</Alert>\n    <Alert tone=\"error\">Não foi possível salvar.</Alert>\n  </Card>\n);",
+          "template": [
+            "const Messages = () => (\n  <Card className=\"flex max-w-md flex-col gap-2\">\n    <CardTitle>Avisos</CardTitle>\n    <Alert>Os dados vêm do último scan.</Alert>\n    <Alert tone=\"success\">Salvo.</Alert>\n    <Alert tone=\"warning\">Duas dívidas são críticas.</Alert>\n    <Alert tone=\"error\">Não foi possível salvar.</Alert>\n  </Card>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

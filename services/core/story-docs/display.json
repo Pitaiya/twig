@@ -1,0 +1,69 @@
+{
+  "components": {
+    "display": {
+      "id": "display",
+      "name": "Display",
+      "path": "./src/components/display.stories.tsx",
+      "import": "import {\n  Avatar,\n  Badge,\n  Button,\n  Card,\n  CardTitle,\n  Code,\n  Count,\n  EmptyState,\n  Kbd,\n  ListRow,\n  Menu,\n  MenuContent,\n  MenuItem,\n  MenuSeparator,\n  MenuTrigger,\n  Progress,\n  Separator,\n  Skeleton,\n  Switch,\n  Tabs,\n  TabsContent,\n  TabsList,\n  TabsTrigger,\n  Toast,\n  ToastProvider,\n  Tooltip,\n  TooltipProvider,\n} from '@twig/ui';\nimport { Check, ExternalLink } from 'lucide-react';",
+      "stories": {
+        "display--debt-list": {
+          "id": "display--debt-list",
+          "name": "Debt List",
+          "snippet": "const DebtList = () => (\n  <div className=\"flex max-w-3xl flex-col gap-2\">\n    <ListRow\n      title=\"SQL montado com concatenação de string\"\n      meta={\n        <>\n          <span className=\"font-mono\">src/repositories/user.ts:42</span> · Ana Lima · aberta há 3\n          dias\n        </>\n      }\n      badge={<Badge tone=\"critical\">Crítica</Badge>}\n      actions={actions}\n    />\n    <ListRow\n      selected\n      title=\"Timeout fixo no cliente HTTP\"\n      meta={<span className=\"font-mono\">src/lib/http/client.ts:118</span>}\n      badge={<Badge tone=\"high\">Alta</Badge>}\n      actions={actions}\n    />\n    <ListRow\n      compact\n      title=\"Remover dependência do moment.js\"\n      meta={<span className=\"font-mono\">package.json</span>}\n      badge={<Badge tone=\"low\">Baixa</Badge>}\n    />\n  </div>\n);",
+          "template": [
+            "const DebtList = () => (\n  <div className=\"flex max-w-3xl flex-col gap-2\">\n    <ListRow\n      title=\"SQL montado com concatenação de string\"\n      meta={\n        <>\n          <span className=\"font-mono\">src/repositories/user.ts:42</span> · Ana Lima · aberta há 3\n          dias\n        </>\n      }\n      badge={<Badge tone=\"critical\">Crítica</Badge>}\n      actions={actions}\n    />\n    <ListRow\n      selected\n      title=\"Timeout fixo no cliente HTTP\"\n      meta={<span className=\"font-mono\">src/lib/http/client.ts:118</span>}\n      badge={<Badge tone=\"high\">Alta</Badge>}\n      actions={actions}\n    />\n    <ListRow\n      compact\n      title=\"Remover dependência do moment.js\"\n      meta={<span className=\"font-mono\">package.json</span>}\n      badge={<Badge tone=\"low\">Baixa</Badge>}\n    />\n  </div>\n);"
+          ]
+        },
+        "display--navigation": {
+          "id": "display--navigation",
+          "name": "Navigation",
+          "snippet": "const Navigation = () => (\n  <Tabs defaultValue=\"open\">\n    <TabsList aria-label=\"Situação\">\n      <TabsTrigger value=\"open\">\n        Abertas <Count>18</Count>\n      </TabsTrigger>\n      <TabsTrigger value=\"resolved\">\n        Resolvidas <Count>12</Count>\n      </TabsTrigger>\n      <TabsTrigger value=\"all\">Todas</TabsTrigger>\n    </TabsList>\n    <TabsContent value=\"open\">18 dívidas abertas.</TabsContent>\n    <TabsContent value=\"resolved\">12 dívidas resolvidas.</TabsContent>\n    <TabsContent value=\"all\">30 dívidas.</TabsContent>\n  </Tabs>\n);",
+          "template": [
+            "const Navigation = () => (\n  <Tabs defaultValue=\"open\">\n    <TabsList aria-label=\"Situação\">\n      <TabsTrigger value=\"open\">\n        Abertas <Count>18</Count>\n      </TabsTrigger>\n      <TabsTrigger value=\"resolved\">\n        Resolvidas <Count>12</Count>\n      </TabsTrigger>\n      <TabsTrigger value=\"all\">Todas</TabsTrigger>\n    </TabsList>\n    <TabsContent value=\"open\">18 dívidas abertas.</TabsContent>\n    <TabsContent value=\"resolved\">12 dívidas resolvidas.</TabsContent>\n    <TabsContent value=\"all\">30 dívidas.</TabsContent>\n  </Tabs>\n);"
+          ]
+        },
+        "display--progress-card": {
+          "id": "display--progress-card",
+          "name": "Progress Card",
+          "snippet": "const ProgressCard = () => (\n  <Card className=\"flex max-w-md flex-col gap-3\">\n    <div className=\"flex items-baseline justify-between\">\n      <CardTitle>12 de 30 dívidas resolvidas</CardTitle>\n      <span className=\"text-body-sm text-muted-foreground\">40%</span>\n    </div>\n    <Progress value={40} aria-label=\"Dívidas resolvidas\" />\n  </Card>\n);",
+          "template": [
+            "const ProgressCard = () => (\n  <Card className=\"flex max-w-md flex-col gap-3\">\n    <div className=\"flex items-baseline justify-between\">\n      <CardTitle>12 de 30 dívidas resolvidas</CardTitle>\n      <span className=\"text-body-sm text-muted-foreground\">40%</span>\n    </div>\n    <Progress value={40} aria-label=\"Dívidas resolvidas\" />\n  </Card>\n);"
+          ]
+        },
+        "display--controls": {
+          "id": "display--controls",
+          "name": "Controls",
+          "snippet": "const Controls = () => (\n  <div className=\"flex flex-col gap-4\">\n    <label className=\"flex items-center gap-3 text-body\">\n      <Switch defaultChecked /> Avisar quando surgir dívida crítica\n    </label>\n    <label className=\"flex items-center gap-3 text-body\">\n      <Switch /> Mostrar resolvidas\n    </label>\n    <Menu defaultOpen modal={false}>\n      <MenuTrigger asChild>\n        <Button variant=\"secondary\" className=\"self-start\">\n          Ordenar\n        </Button>\n      </MenuTrigger>\n      <MenuContent>\n        <MenuItem>Mais críticas</MenuItem>\n        <MenuItem>Mais antigas</MenuItem>\n        <MenuSeparator />\n        <MenuItem disabled>Por autor</MenuItem>\n      </MenuContent>\n    </Menu>\n  </div>\n);",
+          "template": [
+            "const Controls = () => (\n  <div className=\"flex flex-col gap-4\">\n    <label className=\"flex items-center gap-3 text-body\">\n      <Switch defaultChecked /> Avisar quando surgir dívida crítica\n    </label>\n    <label className=\"flex items-center gap-3 text-body\">\n      <Switch /> Mostrar resolvidas\n    </label>\n    <Menu defaultOpen modal={false}>\n      <MenuTrigger asChild>\n        <Button variant=\"secondary\" className=\"self-start\">\n          Ordenar\n        </Button>\n      </MenuTrigger>\n      <MenuContent>\n        <MenuItem>Mais críticas</MenuItem>\n        <MenuItem>Mais antigas</MenuItem>\n        <MenuSeparator />\n        <MenuItem disabled>Por autor</MenuItem>\n      </MenuContent>\n    </Menu>\n  </div>\n);"
+          ]
+        },
+        "display--content": {
+          "id": "display--content",
+          "name": "Content",
+          "snippet": "const Content = () => (\n  <TooltipProvider>\n    <div className=\"flex max-w-md flex-col gap-4 text-body\">\n      <p>\n        Troque <Code>moment()</Code> por <Code>Temporal.Now</Code>. Busque com <Kbd>Ctrl</Kbd>{' '}\n        <Kbd>K</Kbd>.\n      </p>\n      <Separator />\n      <div className=\"flex items-center gap-2\">\n        <Avatar name=\"Ana Lima\" />\n        <Avatar name=\"Bruno Reis\" compact />\n        <Tooltip content=\"Abrir no GitHub\" shortcut={<Kbd>G</Kbd>}>\n          <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Abrir no GitHub\">\n            <ExternalLink strokeWidth={2.25} aria-hidden />\n          </Button>\n        </Tooltip>\n      </div>\n      <div className=\"flex flex-col gap-2\">\n        <Skeleton className=\"h-4 w-2/3\" />\n        <Skeleton className=\"h-4 w-1/2\" />\n      </div>\n    </div>\n  </TooltipProvider>\n);",
+          "template": [
+            "const Content = () => (\n  <TooltipProvider>\n    <div className=\"flex max-w-md flex-col gap-4 text-body\">\n      <p>\n        Troque <Code>moment()</Code> por <Code>Temporal.Now</Code>. Busque com <Kbd>Ctrl</Kbd>{' '}\n        <Kbd>K</Kbd>.\n      </p>\n      <Separator />\n      <div className=\"flex items-center gap-2\">\n        <Avatar name=\"Ana Lima\" />\n        <Avatar name=\"Bruno Reis\" compact />\n        <Tooltip content=\"Abrir no GitHub\" shortcut={<Kbd>G</Kbd>}>\n          <Button variant=\"ghost\" size=\"icon-sm\" aria-label=\"Abrir no GitHub\">\n            <ExternalLink strokeWidth={2.25} aria-hidden />\n          </Button>\n        </Tooltip>\n      </div>\n      <div className=\"flex flex-col gap-2\">\n        <Skeleton className=\"h-4 w-2/3\" />\n        <Skeleton className=\"h-4 w-1/2\" />\n      </div>\n    </div>\n  </TooltipProvider>\n);"
+          ]
+        },
+        "display--empty": {
+          "id": "display--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => (\n  <EmptyState\n    icon={Sprout}\n    title=\"Nada por aqui.\"\n    description=\"Seu código agradece. Quando achar algo para melhorar, registre aqui para não esquecer.\"\n    action={<Button>Registrar dívida</Button>}\n  />\n);",
+          "template": [
+            "const Empty = () => (\n  <EmptyState\n    icon={Sprout}\n    title=\"Nada por aqui.\"\n    description=\"Seu código agradece. Quando achar algo para melhorar, registre aqui para não esquecer.\"\n    action={<Button>Registrar dívida</Button>}\n  />\n);"
+          ]
+        },
+        "display--notification": {
+          "id": "display--notification",
+          "name": "Notification",
+          "snippet": "const Notification = () => <ToastDemo />;",
+          "template": [
+            "const Notification = () => <ToastDemo />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
