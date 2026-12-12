@@ -1,0 +1,36 @@
+{
+  "navigation": {
+    "debts": "Débitos técnicos",
+    "integrations": "Integrações",
+    "organization": "Organização"
+  },
+  "openNavigation": "Abrir navegação",
+  "demo": "Dados de demonstração: nenhuma API configurada.",
+  "person": {
+    "label": "Sua conta",
+    "settings": "Configurações",
+    "help": "Ajuda e feedback"
+  },
+  "help": {
+    "title": "Ajuda e feedback",
+    "description": "Conte o que funcionou, o que travou e o que faltou.",
+    "docs": "Documentação",
+    "docsAbout": "Como conectar, importar e tratar débitos",
+    "feedback": "Conte o que achou",
+    "feedbackPlaceholder": "O que funcionou, o que travou, o que faltou",
+    "send": "Enviar"
+  },
+  "debts": { "title": "Débitos técnicos" },
+  "integrations": { "title": "Integrações" },
+  "organization": { "title": "Organização" },
+  "notFound": {
+    "title": "Essa página não existe",
+    "description": "O endereço pode ter mudado ou estar incompleto.",
+    "action": "Voltar aos débitos"
+  },
+  "crash": {
+    "title": "Algo deu errado do nosso lado",
+    "description": "Recarregar a página costuma resolver. Se continuar, conte para a gente em Ajuda e feedback.",
+    "action": "Recarregar a página"
+  }
+}

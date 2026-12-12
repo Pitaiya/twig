@@ -1,0 +1,41 @@
+{
+  "title": "Sign in to twig",
+  "loading": "Checking your access…",
+  "development": "Development login: it accepts any e-mail and a password of 6 or more characters. It protects nothing.",
+  "email": {
+    "label": "E-mail",
+    "placeholder": "Your e-mail",
+    "empty": "Enter your e-mail to sign in.",
+    "invalid": "This e-mail does not look complete. Check it and try again."
+  },
+  "password": {
+    "label": "Password",
+    "placeholder": "Your password",
+    "empty": "Enter your password to sign in."
+  },
+  "submit": "Sign in",
+  "forgot": "Forgot password",
+  "github": "Sign in with GitHub",
+  "google": "Sign in with Google",
+  "signUp": {
+    "question": "No account yet?",
+    "action": "Create account"
+  },
+  "soon": {
+    "reset": "Password recovery is not ready yet.",
+    "github": "Sign in with GitHub is not ready yet.",
+    "google": "Sign in with Google is not ready here yet.",
+    "signUp": "Creating an account is not ready yet."
+  },
+  "close": "Close",
+  "signOut": "Sign out",
+  "failure": {
+    "invalid-credentials": "Wrong e-mail or password. Check them and try again.",
+    "cancelled": "Sign in cancelled.",
+    "popup-blocked": "The browser blocked the Google window. Allow pop-ups and try again.",
+    "other-method": "This e-mail already signs in another way. Use e-mail and password.",
+    "offline": "No connection. Connect to sign in.",
+    "too-many-attempts": "Too many attempts. Wait a little and try again.",
+    "unknown": "Could not sign in. Try again."
+  }
+}

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>twig — Dívidas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <script>
+      /* ?variant=a|b|c (used by shots.html); ?dialog=0 hides the dialog and toast */
+      ;(function () {
+        const p = new URLSearchParams(location.search)
+        const v = p.get('variant')
+        if (v) document.documentElement.dataset.variant = v
+        if (p.get('dialog') === '0') document.documentElement.dataset.nodialog = ''
+      })()
+    </script>
+    <style>
+      .toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+      }
+      .search {
+        position: relative;
+        width: 280px;
+        margin-bottom: 4px;
+      }
+      .search .lucide {
+        position: absolute;
+        left: 12px;
+        top: 10px;
+        color: var(--color-text-muted);
+        pointer-events: none;
+      }
+      .search .input {
+        padding-left: 40px;
+      }
+      .progress-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .main-col {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      html[data-nodialog] .overlay,
+      html[data-nodialog] .toast-region {
+        display: none;
+      }
+
+      /* ---------- color shots (Colors section: pink/green roles are provisional) ----------
+     Only brand roles change; surfaces, danger, criticality and shapes stay identical. */
+
+      /* all variants: selected tab gets an accent on its counter (the brief asks for a tab accent) */
+      html[data-variant] .tab[aria-selected='true'] .badge-count {
+        color: var(--color-primary-text);
+      }
+
+      /* A) Rosa conduz — DESIGN.md as written: pink = action/selection/links, green = success/progress */
+
+      /* B) Verde conduz — green is the action color; pink only for logo, focus ring, small accents */
+      html[data-variant='b'] {
+        --color-primary: var(--color-success);
+        --color-primary-lip: var(--color-success-lip);
+        --color-on-primary: var(--color-on-success);
+        --color-primary-text: var(--color-success);
+      }
+
+      /* C) Equilibrado — pink for nav/selection/brand/links, green for constructive actions */
+      html[data-variant='c'] .btn-primary {
+        --btn-bg: var(--color-success);
+        --btn-fg: var(--color-on-success);
+        --btn-lip: var(--color-success-lip);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand"><span class="brand-mark" aria-hidden="true"></span>twig</div>
+        <nav class="nav" aria-label="Principal">
+          <a class="nav-item" href="#"><i data-lucide="house"></i>Início</a>
+          <a class="nav-item" aria-current="page" href="debts.html"
+            ><i data-lucide="list-checks"></i>Dívidas<span class="badge badge-count">18</span></a
+          >
+          <a class="nav-item" href="#"><i data-lucide="file-text"></i>Notas</a>
+          <a class="nav-item" href="#"><i data-lucide="share-2"></i>Grafo</a>
+          <div class="nav-section">Repositórios</div>
+          <a class="nav-item" href="#"><i data-lucide="git-branch"></i>pitaiya/api</a>
+          <a class="nav-item" href="#"><i data-lucide="git-branch"></i>pitaiya/web</a>
+        </nav>
+        <nav class="nav sidebar-foot" aria-label="Rodapé">
+          <a class="nav-item" href="index.html"><i data-lucide="settings"></i>Configurações</a>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <div class="content-inner">
+          <header class="page-header">
+            <div>
+              <h1 class="t-heading">Dívidas técnicas</h1>
+              <p class="subtitle">
+                pitaiya/api · branch <code>main</code> · <a class="link" href="#">ver no GitHub</a>
+              </p>
+            </div>
+            <button class="btn btn-primary"><i data-lucide="plus"></i>Registrar dívida</button>
+          </header>
+
+          <div class="card progress-card">
+            <div class="progress-head">
+              <h2 class="t-title">12 de 30 dívidas resolvidas</h2>
+              <span class="t-body-sm muted">40%</span>
+            </div>
+            <div
+              class="progress"
+              role="progressbar"
+              aria-valuenow="12"
+              aria-valuemin="0"
+              aria-valuemax="30"
+              aria-label="Dívidas resolvidas"
+            >
+              <div class="progress-fill" style="width: 40%"></div>
+            </div>
+          </div>
+
+          <div class="main-col">
+            <div class="toolbar">
+              <div class="tabs" role="tablist" data-tabs>
+                <button class="tab" role="tab" aria-selected="true">
+                  Abertas <span class="badge badge-count">18</span>
+                </button>
+                <button class="tab" role="tab" aria-selected="false">
+                  Resolvidas <span class="badge badge-count">12</span>
+                </button>
+                <button class="tab" role="tab" aria-selected="false">Todas</button>
+              </div>
+              <label class="search"
+                ><i data-lucide="search"></i
+                ><input class="input" placeholder="Buscar dívidas" aria-label="Buscar dívidas"
+              /></label>
+            </div>
+
+            <ul class="list" id="debts"></ul>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- confirmation dialog -->
+    <div class="overlay">
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+        <div class="dialog-head">
+          <h2 class="t-heading" id="dlg-title">Resolver dívida?</h2>
+          <button class="btn btn-ghost btn-icon btn-compact" aria-label="Fechar">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <p>
+          <strong>Timeout fixo no cliente HTTP</strong> vai para Resolvidas. Você pode reabrir
+          depois, se precisar.
+        </p>
+        <label class="field">
+          <span class="field-label">Commit ou PR da correção (opcional)</span>
+          <input class="input" placeholder="Ex.: #482 ou a1b2c3d" />
+        </label>
+        <div class="dialog-actions">
+          <button class="btn btn-secondary">Cancelar</button>
+          <button class="btn btn-primary"><i data-lucide="check"></i>Resolver dívida</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-region">
+      <div class="toast toast-success" role="status">
+        <i data-lucide="circle-check" class="pop"></i>
+        <div class="toast-body">Dívida resolvida. Seu código agradece!</div>
+        <button class="btn btn-ghost btn-icon btn-compact toast-close" aria-label="Fechar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      const debts = [
+        [
+          'critical',
+          'Crítica',
+          'SQL montado com concatenação de string',
+          'src/repositories/user.ts:42',
+          'Ana Lima',
+          'há 3 dias'
+        ],
+        [
+          'critical',
+          'Crítica',
+          'Token de API salvo em texto puro',
+          'src/config/secrets.ts',
+          'Bruno Reis',
+          'há 5 dias'
+        ],
+        [
+          'high',
+          'Alta',
+          'Timeout fixo no cliente HTTP',
+          'src/lib/http/client.ts:118',
+          'Carla Souza',
+          'há 1 semana'
+        ],
+        [
+          'medium',
+          'Média',
+          'Remover dependência do moment.js',
+          'package.json',
+          'Diego Alves',
+          'há 3 semanas'
+        ],
+        [
+          'low',
+          'Baixa',
+          'Comentário TODO sem dono',
+          'src/utils/format.ts:9',
+          'Sem responsável',
+          'há 1 mês'
+        ]
+      ]
+      document.getElementById('debts').innerHTML = debts
+        .map(
+          ([lvl, name, title, path, who, when], i) => `
+    <li class="list-row${i === 2 ? ' is-selected' : ''}"${i === 2 ? ' aria-selected="true"' : ''}>
+      <div class="row-main">
+        <span class="row-title">${title}</span>
+        <span class="row-meta"><code>${path}</code> · ${who} · aberta ${when}</span>
+      </div>
+      <span class="badge crit-${lvl}"><span class="dot"></span>${name}</span>
+      <div class="row-actions">
+        <span class="tooltip-wrap"><button class="btn btn-ghost btn-icon" aria-label="Abrir arquivo"><i data-lucide="external-link"></i></button><span class="tooltip" role="tooltip">Abrir arquivo</span></span>
+        <button class="btn btn-ghost"><i data-lucide="check"></i>Resolver</button>
+      </div>
+    </li>`
+        )
+        .join('')
+      lucide.createIcons({ attrs: { 'stroke-width': 2.25 } })
+      document.querySelectorAll('[data-tabs]').forEach((list) =>
+        list.addEventListener('click', (e) => {
+          const t = e.target.closest('.tab')
+          if (!t) return
+          list.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === t))
+        })
+      )
+    </script>
+  </body>
+</html>

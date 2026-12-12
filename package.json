@@ -1,51 +1,29 @@
 {
-  "name": "desktop-app",
-  "version": "1.0.0",
-  "description": "An Electron application with React and TypeScript",
-  "main": "./out/main/index.js",
-  "author": "example.com",
-  "homepage": "https://electron-vite.org",
-  "scripts": {
-    "format": "prettier --write .",
-    "lint": "eslint --cache .",
-    "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
-    "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
-    "typecheck": "npm run typecheck:node && npm run typecheck:web",
-    "start": "electron-vite preview",
-    "dev": "electron-vite dev",
-    "build": "npm run typecheck && electron-vite build",
-    "postinstall": "install-electron && electron-builder install-app-deps",
-    "build:unpack": "npm run build && electron-builder --dir",
-    "build:win": "npm run build && electron-builder --win",
-    "build:mac": "electron-vite build && electron-builder --mac",
-    "build:linux": "electron-vite build && electron-builder --linux"
+  "name": "twig",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=24"
   },
-  "dependencies": {
-    "@electron-toolkit/preload": "^3.0.2",
-    "@electron-toolkit/utils": "^4.0.0"
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:web": "turbo run dev --filter=@twig/web",
+    "dev:desktop": "turbo run dev --filter=@twig/desktop",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "eslint .",
+    "e2e": "turbo run e2e --concurrency=1",
+    "i18n:check": "node packages/config/scripts/check-translations.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "pnpm format:check && pnpm lint && pnpm i18n:check && turbo run typecheck test build"
   },
   "devDependencies": {
-    "@electron-toolkit/eslint-config-prettier": "^3.0.1",
-    "@electron-toolkit/eslint-config-ts": "^4.0.0",
-    "@electron-toolkit/tsconfig": "^2.0.0",
-    "@types/node": "^24.19.2",
-    "@types/react": "^19.3.0",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
-    "electron": "^44.7.2",
-    "electron-builder": "^26.18.0",
-    "electron-vite": "^6.0.0",
-    "eslint": "^9.39.5",
-    "eslint-plugin-react": "^7.37.5",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.7",
-    "prettier": "^3.9.10",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "typescript": "^5.9.3",
-    "vite": "^8.3.4"
-  },
-  "overrides": {
-    "minimatch": "11.0.1"
+    "@twig/config": "workspace:*",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1",
+    "turbo": "^2.11.13"
   }
 }

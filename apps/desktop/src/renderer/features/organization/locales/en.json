@@ -1,0 +1,19 @@
+{
+  "source": "Graph of",
+  "local": "This machine",
+  "organizationsFailed": "Could not load your organizations.",
+  "repositories": "Repositories of the organization",
+  "noRepositories": "The server has not read any repository of this organization yet.",
+  "builtAt": "Built on {{date}}",
+  "problems_one": "{{count}} problem in the files",
+  "problems_other": "{{count}} problems in the files",
+  "problem": {
+    "no-manifest": "there is no service.yaml",
+    "invalid-yaml": "invalid YAML",
+    "invalid-field": "invalid field",
+    "duplicate-service": "another repository uses this service id",
+    "duplicate-document": "repeated document id",
+    "service-mismatch": "the service of the document is not the one in service.yaml",
+    "unknown-interface": "interface not declared in service.yaml"
+  }
+}

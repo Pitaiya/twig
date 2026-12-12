@@ -1,0 +1,13 @@
+{
+  "title": "Grafo de serviços",
+  "services": "Serviços",
+  "search": "Buscar",
+  "byCriticality": "Só estas criticidades",
+  "byRelation": "Só estas relações",
+  "criticality": { "low": "baixa", "medium": "média", "high": "alta", "critical": "crítica" },
+  "relation": { "depends_on": "depende de", "affects": "afeta", "documents": "documenta" },
+  "missing": "não aberto",
+  "nothing": "Nenhum serviço corresponde.",
+  "placing": "Organizando o grafo…",
+  "layoutFailed": "Não foi possível desenhar o grafo."
+}

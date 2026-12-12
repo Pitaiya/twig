@@ -1,0 +1,92 @@
+{
+  "title": "Configurações",
+  "subtitle": "Da sua conta. As da organização ficam em Organização.",
+  "tabs": {
+    "label": "Seções",
+    "profile": "Perfil",
+    "preferences": "Preferências",
+    "notifications": "Notificações",
+    "privacy": "Segurança e privacidade"
+  },
+  "profile": {
+    "photo": "Foto",
+    "photoAbout": "Aparece na sidebar, nos membros e em quem conectou cada integração.",
+    "upload": "Enviar foto",
+    "data": "Seus dados",
+    "dataAbout": "Como o time vê você.",
+    "name": "Nome",
+    "email": "E-mail",
+    "emailHint": "Vem da forma de entrar da sua conta e não muda aqui."
+  },
+  "preferences": {
+    "language": "Idioma",
+    "languageAbout": "Vale para a interface e, quando existirem, para os e-mails.",
+    "languageSaved": "Idioma trocado.",
+    "theme": "Tema",
+    "themeAbout": "O twig nasceu escuro. O claro vem depois.",
+    "dark": "Escuro",
+    "light": "Claro",
+    "dates": "Datas",
+    "datesAbout": "Como os prazos aparecem na tabela de débitos.",
+    "short": "Curta, com o ano só quando não é o atual",
+    "numeric": "Numérica, sempre com o ano",
+    "saved": "Preferência salva."
+  },
+  "notifications": {
+    "notYet": "Os e-mails ainda não são enviados. Suas escolhas ficam guardadas neste navegador até lá.",
+    "email": "Por e-mail",
+    "emailAbout": "Para {{email}}, das organizações em que você está.",
+    "saved": "Notificações salvas.",
+    "kinds": {
+      "critical": {
+        "title": "Débito crítico novo",
+        "about": "Quando o scan ou alguém registra um débito crítico."
+      },
+      "dueSoon": {
+        "title": "Prazo perto de vencer",
+        "about": "3 dias antes do prazo de um débito aberto."
+      },
+      "overdue": { "title": "Débito vencido", "about": "No dia seguinte ao prazo." },
+      "weekly": {
+        "title": "Resumo semanal",
+        "about": "Toda segunda: o que abriu, venceu e foi resolvido."
+      },
+      "organization": {
+        "title": "Organização",
+        "about": "Convites, pessoas que entraram ou saíram e integrações novas."
+      }
+    }
+  },
+  "privacy": {
+    "methods": "Formas de entrar",
+    "methodsAbout": "Todas levam à mesma conta, pelo mesmo e-mail.",
+    "password": "E-mail e senha",
+    "changePassword": "Trocar senha",
+    "google": "Google",
+    "googleAbout": "Entrar com a conta Google do mesmo e-mail",
+    "github": "GitHub",
+    "githubAbout": "Entrar com a conta do GitHub",
+    "sessions": "Sessões",
+    "sessionsAbout": "Onde sua conta está aberta agora.",
+    "thisBrowser": "Este navegador",
+    "browserOn": "{{browser}} no {{system}} · agora",
+    "now": "agora",
+    "thisSession": "Esta sessão",
+    "signOutOthers": "Sair de todas as outras sessões",
+    "data": "Seus dados",
+    "dataAbout": "O que a Pitaiya guarda sobre você e o que você pode levar.",
+    "export": "Exportar meus dados",
+    "exportAbout": "Conta, organizações e débitos que você registrou, num arquivo JSON enviado por e-mail.",
+    "exportAction": "Pedir exportação",
+    "terms": "Termos de uso",
+    "policy": "Política de privacidade",
+    "danger": "Zona de perigo",
+    "dangerAbout": "Não dá para desfazer.",
+    "delete": "Excluir minha conta",
+    "deleteAbout": "Você sai de todas as organizações. Se for o último dono de alguma, passe a posse antes.",
+    "deleteAction": "Excluir conta",
+    "deleteTitle": "Excluir sua conta?",
+    "deleteDescription": "Você sai de todas as organizações e perde o acesso aos débitos. Não dá para desfazer.",
+    "deleteConfirm": "Digite seu e-mail para confirmar"
+  }
+}

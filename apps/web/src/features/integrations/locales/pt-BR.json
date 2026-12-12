@@ -1,0 +1,123 @@
+{
+  "title": "Integrações",
+  "subtitle": "Conecte as ferramentas do time. O que você conectar vale para toda a organização {{organization}}.",
+  "membersOnly": "Só donos da organização conectam e mudam integrações. Você vê tudo em modo leitura.",
+  "ownersOnly": "Só os donos da organização mudam as integrações.",
+  "category": {
+    "label": "Categoria",
+    "all": "Todas",
+    "code": "Código",
+    "kanban": "Kanban",
+    "chat": "Comunicação",
+    "observability": "Observabilidade",
+    "docs": "Documentação"
+  },
+  "search": "Buscar integração",
+  "connectedGroup": "Conectadas",
+  "availableGroup": "Disponíveis",
+  "connected": "Conectada",
+  "notConnected": "Não conectada",
+  "connect": "Conectar",
+  "noResult": {
+    "title": "Nenhuma integração com esse nome",
+    "description": "Tente outro nome ou veja todas as categorias.",
+    "action": "Limpar busca"
+  },
+  "unknown": {
+    "title": "Essa integração não existe",
+    "description": "Veja as integrações disponíveis no catálogo.",
+    "action": "Ver o catálogo"
+  },
+  "back": "Integrações",
+  "about": "Sobre",
+  "can": "O que a Pitaiya pode fazer",
+  "never": "O que ela nunca faz",
+  "summary": "Resumo",
+  "status": "Situação",
+  "since": "Desde",
+  "accounts": "Contas",
+  "repositoryCount_one": "{{count}} repositório",
+  "repositoryCount_other": "{{count}} repositórios",
+  "accountCount_one": "{{count}} conta",
+  "accountCount_other": "{{count}} contas",
+  "soonAbout": "Estamos construindo essa integração. Ela vai valer para toda a organização, como as outras.",
+  "ability": {
+    "read": "Ler o código dos repositórios que você escolher",
+    "comment": "Comentar os débitos novos nos pull requests",
+    "check": "Criar o Check Run dos débitos em cada PR",
+    "createTasks": "Criar tarefas a partir dos débitos, nos projetos que você escolher",
+    "readTasks": "Ler a situação das tarefas ligadas aos débitos"
+  },
+  "catalog": {
+    "github": {
+      "summary": "Lê os repositórios, comenta os débitos novos nos PRs e cria o Check Run.",
+      "about": "O app da Pitaiya no GitHub encontra débitos no código dos repositórios que você escolher, comenta os novos em cada pull request e cria o Check Run dos débitos. O link do repositório e do arquivo aparece na tabela de débitos.",
+      "never": "Nunca escreve no seu código, abre PRs ou faz merge."
+    },
+    "gitlab": {
+      "summary": "Os mesmos débitos e comentários do GitHub, nos merge requests do GitLab."
+    },
+    "bitbucket": {
+      "summary": "Débitos encontrados nos repositórios e comentados nos pull requests."
+    },
+    "jira": {
+      "summary": "Cria histórias e tarefas a partir dos débitos e acompanha o andamento.",
+      "about": "Ligue débitos a histórias e subtarefas do Jira. O andamento aparece na coluna Tarefas e, quando tudo termina, a Pitaiya sugere resolver o débito.",
+      "never": "Nunca muda nem apaga tarefas que não foram ligadas a um débito."
+    },
+    "linear": {
+      "summary": "Transforma débitos em issues e mostra o progresso de cada um.",
+      "about": "Ligue débitos a issues e sub-issues do Linear. O andamento aparece na coluna Tarefas da tabela de débitos.",
+      "never": "Nunca muda nem apaga issues que não foram ligadas a um débito."
+    },
+    "trello": {
+      "summary": "Cartões criados a partir dos débitos, com o andamento de volta na Pitaiya."
+    },
+    "discord": {
+      "summary": "Avisos de débitos críticos e de prazos vencendo num canal do time."
+    },
+    "googlechat": {
+      "summary": "Resumo semanal e alertas de débitos no espaço do time."
+    },
+    "sentry": {
+      "summary": "Erros que se repetem viram débitos, ligados ao serviço certo."
+    },
+    "datadog": {
+      "summary": "Monitores e incidentes ligados aos débitos de cada serviço."
+    },
+    "pagerduty": {
+      "summary": "Incidentes que apontam para um débito aparecem junto dele."
+    },
+    "notion": {
+      "summary": "Revisões e decisões do Notion ligadas aos débitos de Avaliação."
+    }
+  },
+  "github": {
+    "connected": "GitHub conectado. Escolha abaixo o que a Pitaiya faz em cada repositório.",
+    "refused": "O GitHub não foi conectado. A instalação foi cancelada ou recusada no GitHub; nada mudou na organização.",
+    "connectMore": "Conectar outra conta",
+    "accounts": "Contas conectadas",
+    "none": "Nenhuma conta do GitHub conectada. Conecte uma para a Pitaiya ler os repositórios.",
+    "suspended": "Suspensa",
+    "suspendedHint": "Uma instalação suspensa não comenta nem cria checks. Reative o app nas configurações da conta no GitHub.",
+    "accountType": {
+      "user": "Pessoa no GitHub",
+      "organization": "Organização no GitHub"
+    },
+    "disconnect": "Desconectar",
+    "disconnectTitle": "Desconectar da organização",
+    "disconnectAbout": "Os débitos já encontrados continuam. A Pitaiya para de ler os repositórios e de comentar os PRs.",
+    "disconnectAction": "Desconectar no GitHub"
+  },
+  "repositories": {
+    "title": "Repositórios",
+    "none": "Nenhum repositório ainda. Dê acesso a um repositório no GitHub para ele aparecer aqui.",
+    "name": "Repositório",
+    "pull_request_comments": "Comentar PRs",
+    "check_run": "Check Run",
+    "pull_request_commentsFor": "Comentar PRs em {{repository}}",
+    "check_runFor": "Check Run em {{repository}}",
+    "note": "Para incluir ou tirar um repositório, mude o acesso do app no GitHub. O Check Run só bloqueia o merge se for marcado como obrigatório na proteção de branch.",
+    "saved": "Configuração de {{repository}} salva."
+  }
+}

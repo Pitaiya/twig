@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>twig — Componentes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <style>
+      .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      section {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      section > h2 {
+        padding-bottom: 8px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .cap {
+        font: 600 13px/1.45 var(--font-sans);
+        color: var(--color-text-muted);
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      .swatch {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .swatch i {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius-sm);
+        border: 2px solid var(--color-border);
+        display: block;
+      }
+      .static-dialog {
+        position: relative;
+      }
+      .scroll-demo {
+        height: 120px;
+        overflow: auto;
+        padding: 12px 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="stack">
+        <a class="link t-body-sm" href="index.html">← Voltar</a>
+        <h1 class="t-display">Componentes</h1>
+        <p class="muted">Todos os componentes do DESIGN.md, com variantes e estados.</p>
+      </header>
+
+      <section>
+        <h2 class="t-heading">Cores</h2>
+        <hr class="divider" />
+        <div class="grid2" id="swatches"></div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Tipografia</h2>
+        <hr class="divider" />
+        <div class="stack">
+          <span class="t-display">Display — Nada por aqui</span>
+          <span class="t-heading">Heading — Dívidas técnicas</span>
+          <span class="t-title">Title — Remover dependência do moment.js</span>
+          <span class="t-body">Body — Texto corrido em peso 500 para não cansar.</span>
+          <span class="t-body-sm muted">Body-sm — metadados, legendas, tooltips</span>
+          <span class="t-label">Label — Resolver dívida</span>
+          <span class="t-label-sm">Label-sm — Crítica</span>
+          <code>src/services/billing/invoice.ts</code>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Botões</h2>
+        <hr class="divider" />
+        <p class="cap">
+          Repouso · hover · pressionado · desabilitado · foco · carregando (use Tab para o foco
+          real)
+        </p>
+        <div class="stack">
+          <div class="row">
+            <button class="btn btn-primary"><i data-lucide="check"></i>Resolver dívida</button>
+            <button class="btn btn-primary is-hover">Hover</button>
+            <button class="btn btn-primary is-pressed">Pressionado</button>
+            <button class="btn btn-primary" disabled>Desabilitado</button>
+            <button class="btn btn-primary is-focus">Foco</button>
+            <button class="btn btn-primary is-loading" disabled>
+              <span class="spinner" aria-hidden="true"></span>Resolver dívida
+            </button>
+          </div>
+          <div class="row">
+            <button class="btn btn-secondary"><i data-lucide="filter"></i>Filtrar</button>
+            <button class="btn btn-secondary is-hover">Hover</button>
+            <button class="btn btn-secondary is-pressed">Pressionado</button>
+            <button class="btn btn-secondary" disabled>Desabilitado</button>
+            <button class="btn btn-secondary is-focus">Foco</button>
+            <button class="btn btn-secondary is-loading" disabled>
+              <span class="spinner" aria-hidden="true"></span>Sincronizar
+            </button>
+          </div>
+          <div class="row">
+            <button class="btn btn-ghost"><i data-lucide="pencil"></i>Editar</button>
+            <button class="btn btn-ghost is-hover">Hover</button>
+            <button class="btn btn-ghost is-pressed">Pressionado</button>
+            <button class="btn btn-ghost" disabled>Desabilitado</button>
+            <span class="tooltip-wrap"
+              ><button class="btn btn-ghost btn-icon" aria-label="Mais ações">
+                <i data-lucide="ellipsis"></i></button
+              ><span class="tooltip" role="tooltip">Mais ações</span></span
+            >
+          </div>
+          <div class="row">
+            <button class="btn btn-danger"><i data-lucide="trash-2"></i>Excluir dívida</button>
+            <button class="btn btn-danger is-hover">Hover</button>
+            <button class="btn btn-danger is-pressed">Pressionado</button>
+            <button class="btn btn-danger" disabled>Desabilitado</button>
+            <button class="btn btn-danger is-focus">Foco</button>
+          </div>
+        </div>
+        <p class="cap">Compacto (32px, raio sm, relevo e descida de 3px)</p>
+        <div class="row">
+          <button class="btn btn-primary btn-compact"><i data-lucide="plus"></i>Nova dívida</button>
+          <button class="btn btn-secondary btn-compact">Filtrar</button>
+          <button class="btn btn-ghost btn-compact">Editar</button>
+          <button class="btn btn-danger btn-compact">Excluir</button>
+          <button class="btn btn-secondary btn-compact is-pressed">Pressionado</button>
+          <button class="btn btn-primary btn-compact" disabled>Desabilitado</button>
+          <button class="btn btn-primary btn-compact is-loading" disabled>
+            <span class="spinner" aria-hidden="true"></span>Salvando
+          </button>
+          <span class="tooltip-wrap"
+            ><button class="btn btn-ghost btn-compact btn-icon" aria-label="Copiar caminho">
+              <i data-lucide="copy"></i></button
+            ><span class="tooltip" role="tooltip">Copiar caminho</span></span
+          >
+        </div>
+        <p class="cap">Link (sublinhado de 2px no hover)</p>
+        <p>
+          Veja o <a class="link" href="#">histórico da dívida</a> antes de resolver.
+          <a class="link is-hover" href="#">Link em hover</a>
+        </p>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Campo de texto, área de texto e select</h2>
+        <hr class="divider" />
+        <div class="grid2">
+          <label class="field"
+            ><span class="field-label">Título da dívida</span>
+            <input class="input" placeholder="Ex.: Remover moment.js" />
+            <span class="field-hint">Use um verbo no começo.</span></label
+          >
+          <label class="field"
+            ><span class="field-label">Hover</span>
+            <input class="input is-hover" value="Contorno text-muted"
+          /></label>
+          <label class="field"
+            ><span class="field-label">Com foco</span>
+            <input class="input is-focus" value="Migrar para date-fns"
+          /></label>
+          <label class="field"
+            ><span class="field-label">Arquivo</span>
+            <input class="input is-error" aria-invalid="true" value="src/utils/" />
+            <span class="field-error"
+              >Informe o caminho até o arquivo, como src/utils/date.ts.</span
+            ></label
+          >
+          <label class="field"
+            ><span class="field-label">Desabilitado</span>
+            <input class="input" disabled value="Somente leitura"
+          /></label>
+          <label class="field"
+            ><span class="field-label">Descrição</span>
+            <textarea
+              class="textarea"
+              placeholder="Conte o que está errado e por que vale corrigir."
+            ></textarea>
+            <span class="field-hint">Cresce com o conteúdo.</span></label
+          >
+        </div>
+        <div class="grid2" style="padding-bottom: 180px">
+          <div class="field">
+            <span class="field-label">Criticidade (fechado)</span>
+            <div class="select">
+              <button class="input" type="button">Alta</button><i data-lucide="chevron-down"></i>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Criticidade (aberto)</span>
+            <div class="select">
+              <button class="input is-focus" type="button" aria-expanded="true">Alta</button
+              ><i data-lucide="chevron-down"></i>
+              <div class="menu" role="listbox">
+                <div class="menu-item" role="option">Baixa</div>
+                <div class="menu-item is-hover" role="option">Média</div>
+                <div class="menu-item" role="option" aria-selected="true">
+                  Alta<i data-lucide="check" class="menu-check"></i>
+                </div>
+                <div class="menu-item" role="option">Crítica</div>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Menu de ações</span>
+            <div class="menu" role="menu">
+              <div class="menu-item" role="menuitem"><i data-lucide="pencil"></i>Editar</div>
+              <div class="menu-item" role="menuitem"><i data-lucide="copy"></i>Copiar caminho</div>
+              <hr class="divider" style="margin: 4px 0" />
+              <div class="menu-item" role="menuitem"><i data-lucide="archive"></i>Arquivar</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Checkbox e switch</h2>
+        <hr class="divider" />
+        <div class="row">
+          <label class="check-label"
+            ><input type="checkbox" class="checkbox" />Mostrar resolvidas</label
+          >
+          <label class="check-label"
+            ><input type="checkbox" class="checkbox is-hover" />Hover</label
+          >
+          <label class="check-label"
+            ><input type="checkbox" class="checkbox" checked />Só as minhas</label
+          >
+          <label class="check-label"
+            ><input type="checkbox" class="checkbox" data-indeterminate />Algumas
+            selecionadas</label
+          >
+          <label class="check-label"
+            ><input type="checkbox" class="checkbox" disabled />Desabilitado</label
+          >
+          <label class="check-label"
+            ><input type="checkbox" class="checkbox" checked disabled />Marcado e
+            desabilitado</label
+          >
+        </div>
+        <div class="row">
+          <label class="check-label"
+            ><input type="checkbox" role="switch" class="switch" />Notificar por e-mail</label
+          >
+          <label class="check-label"
+            ><input type="checkbox" role="switch" class="switch" checked />Sincronizar com o
+            GitHub</label
+          >
+          <label class="check-label"
+            >Modo foco<input type="checkbox" role="switch" class="switch"
+          /></label>
+          <label class="check-label"
+            ><input type="checkbox" role="switch" class="switch" disabled />Desabilitado</label
+          >
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Badges</h2>
+        <hr class="divider" />
+        <div class="row">
+          <span class="badge">Rascunho</span>
+          <span class="badge crit-low"><span class="dot"></span>Baixa</span>
+          <span class="badge crit-medium"><span class="dot"></span>Média</span>
+          <span class="badge crit-high"><span class="dot"></span>Alta</span>
+          <span class="badge crit-critical"><span class="dot"></span>Crítica</span>
+          <span class="badge badge-count">18</span>
+        </div>
+        <p class="cap">Dentro de surface-raised (ganha contorno)</p>
+        <div
+          class="row on-raised"
+          style="
+            background: var(--color-surface-raised);
+            padding: 16px;
+            border-radius: var(--radius-box);
+            border: 2px solid var(--color-border);
+          "
+        >
+          <span class="badge">Rascunho</span>
+          <span class="badge crit-high"><span class="dot"></span>Alta</span>
+          <span class="badge crit-critical"><span class="dot"></span>Crítica</span>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Código inline, tecla e avatar</h2>
+        <hr class="divider" />
+        <p>
+          A função <span class="code-chip">parseInvoice()</span> em
+          <span class="code-chip">src/billing/invoice.ts</span> ainda usa moment.js.
+        </p>
+        <div class="row">
+          <span class="kbd">Ctrl</span><span class="kbd">K</span>
+          <span class="cap">abre a busca</span>
+        </div>
+        <div class="row">
+          <span class="avatar" title="Ana Lima">AL</span>
+          <span class="avatar avatar-compact" title="Bruno Reis">BR</span>
+          <span class="avatar has-photo" title="Carla Souza"
+            ><img
+              alt="Carla Souza"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235D8643'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23ECEDEE'/%3E%3Crect x='6' y='22' width='20' height='14' rx='10' fill='%23ECEDEE'/%3E%3C/svg%3E"
+          /></span>
+          <span class="avatar avatar-compact has-photo" title="Carla Souza"
+            ><img
+              alt="Carla Souza"
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235D8643'/%3E%3Ccircle cx='16' cy='13' r='6' fill='%23ECEDEE'/%3E%3Crect x='6' y='22' width='20' height='14' rx='10' fill='%23ECEDEE'/%3E%3C/svg%3E"
+          /></span>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Cards</h2>
+        <hr class="divider" />
+        <div class="grid2">
+          <div class="card stack">
+            <h3 class="t-title">Card estático</h3>
+            <p class="muted">Plano, sem relevo. Para agrupar conteúdo.</p>
+          </div>
+          <button class="card card-clickable stack">
+            <h3 class="t-title">Card clicável</h3>
+            <p class="muted">Relevo border e afunda ao clicar.</p>
+          </button>
+          <button class="card card-clickable is-hover stack">
+            <h3 class="t-title">Card em hover</h3>
+            <p class="muted">Contorno border-strong.</p>
+          </button>
+          <button class="card card-clickable is-pressed stack">
+            <h3 class="t-title">Card pressionado</h3>
+            <p class="muted">Desceu 4px e perdeu o relevo.</p>
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Linhas de lista</h2>
+        <hr class="divider" />
+        <ul class="list">
+          <li class="list-row">
+            <div class="row-main">
+              <span class="row-title">SQL montado com concatenação de string</span>
+              <span class="row-meta"
+                ><code>src/repositories/user.ts:42</code> · Ana Lima · aberta há 3 dias</span
+              >
+            </div>
+            <span class="badge crit-critical"><span class="dot"></span>Crítica</span>
+            <div class="row-actions">
+              <span class="tooltip-wrap"
+                ><button class="btn btn-ghost btn-icon" aria-label="Abrir arquivo">
+                  <i data-lucide="external-link"></i></button
+                ><span class="tooltip" role="tooltip">Abrir arquivo</span></span
+              ><button class="btn btn-ghost"><i data-lucide="check"></i>Resolver</button>
+            </div>
+          </li>
+          <li class="list-row is-hover">
+            <div class="row-main">
+              <span class="row-title">Hover: contorno border-strong</span>
+              <span class="row-meta"
+                ><code>src/app/layout.tsx</code> · Diego Alves · aberta há 1 semana</span
+              >
+            </div>
+            <span class="badge crit-medium"><span class="dot"></span>Média</span>
+            <div class="row-actions">
+              <button class="btn btn-ghost is-hover"><i data-lucide="check"></i>Resolver</button>
+            </div>
+          </li>
+          <li class="list-row is-selected" aria-selected="true">
+            <div class="row-main">
+              <span class="row-title">Selecionada: contorno primary-text</span>
+              <span class="row-meta"><code>docs/README.md</code> · Bruno Reis · aberta ontem</span>
+            </div>
+            <span class="badge crit-low"><span class="dot"></span>Baixa</span>
+            <div class="row-actions">
+              <button class="btn btn-ghost"><i data-lucide="check"></i>Resolver</button>
+            </div>
+          </li>
+        </ul>
+        <p class="cap">Compacta (40px, body-sm, badge com ponto + nome curto)</p>
+        <ul class="list">
+          <li class="list-row list-row-compact">
+            <span class="row-main"><span class="row-title">Timeout fixo no cliente HTTP</span></span
+            ><code class="muted">src/lib/http.ts</code
+            ><span class="badge crit-high"><span class="dot"></span>Alta</span
+            ><button class="btn btn-ghost btn-compact">Resolver</button>
+          </li>
+          <li class="list-row list-row-compact is-selected">
+            <span class="row-main"><span class="row-title">Comentário desatualizado</span></span
+            ><code class="muted">src/index.ts</code
+            ><span class="badge crit-low"><span class="dot"></span>Baixa</span
+            ><button class="btn btn-ghost btn-compact">Resolver</button>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Skeleton</h2>
+        <hr class="divider" />
+        <p class="cap">Parado, sem brilho nem pulsação, no formato do conteúdo que vai chegar.</p>
+        <ul class="list" aria-busy="true" aria-label="Carregando dívidas">
+          <li class="list-row" style="cursor: default">
+            <div class="row-main" style="gap: 8px">
+              <span class="skeleton" style="width: 55%; height: 18px"></span
+              ><span class="skeleton" style="width: 35%; height: 12px"></span>
+            </div>
+            <span
+              class="skeleton"
+              style="width: 72px; height: 24px; border-radius: var(--radius-full)"
+            ></span>
+          </li>
+          <li class="list-row" style="cursor: default">
+            <div class="row-main" style="gap: 8px">
+              <span class="skeleton" style="width: 40%; height: 18px"></span
+              ><span class="skeleton" style="width: 28%; height: 12px"></span>
+            </div>
+            <span
+              class="skeleton"
+              style="width: 72px; height: 24px; border-radius: var(--radius-full)"
+            ></span>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Abas</h2>
+        <hr class="divider" />
+        <div class="tabs" role="tablist" data-tabs>
+          <button class="tab" role="tab" aria-selected="true">
+            Abertas <span class="badge badge-count">18</span>
+          </button>
+          <button class="tab" role="tab" aria-selected="false">
+            Resolvidas <span class="badge badge-count">12</span>
+          </button>
+          <button class="tab is-hover" role="tab" aria-selected="false">Hover</button>
+          <button class="tab is-pressed" role="tab" aria-selected="false">Pressionada</button>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Navegação lateral</h2>
+        <hr class="divider" />
+        <nav
+          class="nav"
+          style="
+            width: 240px;
+            padding: 16px;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-box);
+          "
+        >
+          <a class="nav-item" aria-current="page" href="#"
+            ><i data-lucide="list-checks"></i>Dívidas<span class="badge badge-count">18</span></a
+          >
+          <a class="nav-item is-hover" href="#"><i data-lucide="file-text"></i>Notas (hover)</a>
+          <a class="nav-item" href="#"><i data-lucide="share-2"></i>Grafo</a>
+          <div class="nav-section">Repositórios</div>
+          <a class="nav-item" href="#"><i data-lucide="git-branch"></i>pitaiya/api</a>
+        </nav>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Diálogo</h2>
+        <hr class="divider" />
+        <div class="dialog static-dialog" role="dialog" aria-labelledby="dlg-t">
+          <div class="dialog-head">
+            <h3 class="t-heading" id="dlg-t">Excluir dívida?</h3>
+            <span class="tooltip-wrap"
+              ><button class="btn btn-ghost btn-icon btn-compact" aria-label="Fechar">
+                <i data-lucide="x"></i></button
+              ><span class="tooltip" role="tooltip">Fechar <span class="kbd">Esc</span></span></span
+            >
+          </div>
+          <p>
+            A dívida <strong>Timeout fixo no cliente HTTP</strong>
+            <span class="badge crit-high"><span class="dot"></span>Alta</span> e o histórico dela
+            serão apagados. Não dá para desfazer.
+          </p>
+          <div class="dialog-actions">
+            <button class="btn btn-secondary">Cancelar</button
+            ><button class="btn btn-danger">Excluir dívida</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Tooltip</h2>
+        <hr class="divider" />
+        <div class="row">
+          <span class="tooltip-wrap"
+            ><button class="btn btn-secondary">Passe o mouse</button
+            ><span class="tooltip" role="tooltip">Aparece depois de 400ms</span></span
+          >
+          <span class="tooltip is-visible">Copiar caminho</span>
+          <span class="tooltip is-visible">Buscar <span class="kbd">Ctrl K</span></span>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Toast</h2>
+        <hr class="divider" />
+        <div class="row">
+          <div class="toast toast-success" role="status">
+            <i data-lucide="circle-check" class="pop"></i>
+            <div class="toast-body">Dívida resolvida. Menos uma!</div>
+            <button class="btn btn-ghost btn-icon btn-compact toast-close" aria-label="Fechar">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div class="toast toast-danger" role="alert">
+            <i data-lucide="circle-x"></i>
+            <div class="toast-body">
+              Não foi possível salvar. Verifique sua conexão e tente de novo.
+            </div>
+            <button class="btn btn-ghost btn-icon btn-compact toast-close" aria-label="Fechar">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div class="toast" role="status">
+            <i data-lucide="info"></i>
+            <div class="toast-body">Link copiado.</div>
+            <button class="btn btn-ghost btn-icon btn-compact toast-close" aria-label="Fechar">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Barra de progresso</h2>
+        <hr class="divider" />
+        <div class="stack" style="max-width: 480px; gap: 12px">
+          <div class="progress-head">
+            <span class="t-title">12 de 30 dívidas resolvidas</span
+            ><span class="t-body-sm muted">40%</span>
+          </div>
+          <div
+            class="progress"
+            role="progressbar"
+            aria-valuenow="40"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="progress-fill" style="width: 40%"></div>
+          </div>
+          <div
+            class="progress"
+            role="progressbar"
+            aria-valuenow="0"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="progress-fill" style="width: 0%"></div>
+          </div>
+          <div
+            class="progress"
+            role="progressbar"
+            aria-valuenow="100"
+            aria-valuemin="0"
+            aria-valuemax="100"
+          >
+            <div class="progress-fill" style="width: 100%"></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Alertas</h2>
+        <hr class="divider" />
+        <div class="stack">
+          <div class="alert alert-danger" role="alert">
+            <i data-lucide="circle-x"></i>
+            <div>
+              <strong>Falha ao ler o repositório.</strong> O token do GitHub expirou. Gere um novo
+              em Configurações.
+            </div>
+          </div>
+          <div class="alert alert-warning">
+            <i data-lucide="triangle-alert"></i>
+            <div>
+              <strong>3 dívidas sem responsável.</strong> Atribua alguém para não perder o prazo.
+            </div>
+          </div>
+          <div class="alert alert-success">
+            <i data-lucide="circle-check"></i>
+            <div><strong>Branch sincronizada.</strong> As dívidas da main estão em dia.</div>
+          </div>
+          <div class="alert alert-info">
+            <i data-lucide="info"></i>
+            <div>
+              <strong>Sincronização a cada 15 minutos.</strong> Você pode sincronizar agora em
+              Configurações.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Divisor e barra de rolagem</h2>
+        <hr class="divider" />
+        <div class="card scroll-demo">
+          <p>Divisor de 2px sem margem própria; o espaço vem do container.</p>
+          <div class="stack" style="gap: 12px; margin-top: 12px">
+            <hr class="divider" />
+            <p class="muted">
+              Barra de rolagem de 10px, polegar border-strong, trilho transparente.
+            </p>
+            <hr class="divider" />
+            <p class="muted">Role para ver.</p>
+            <hr class="divider" />
+            <p class="muted">Mais uma linha.</p>
+            <hr class="divider" />
+            <p class="muted">E outra.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="t-heading">Estado vazio</h2>
+        <hr class="divider" />
+        <div class="card">
+          <div class="empty">
+            <i data-lucide="sprout"></i>
+            <h3 class="t-heading">Nenhuma dívida resolvida ainda</h3>
+            <p>Quando você resolver uma dívida, ela aparece aqui.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons({ attrs: { 'stroke-width': 2.25 } })
+      document.querySelectorAll('[data-indeterminate]').forEach((c) => (c.indeterminate = true))
+      const colors = [
+        'background',
+        'surface',
+        'surface-raised',
+        'border',
+        'border-strong',
+        'text',
+        'text-muted',
+        'primary',
+        'primary-lip',
+        'on-primary',
+        'primary-text',
+        'brand-pink',
+        'success',
+        'on-success',
+        'danger',
+        'danger-lip',
+        'on-danger',
+        'criticality-low',
+        'criticality-medium',
+        'criticality-high',
+        'criticality-critical'
+      ]
+      const cs = getComputedStyle(document.documentElement)
+      document.getElementById('swatches').innerHTML = colors
+        .map(
+          (c) =>
+            `<div class="swatch"><i style="background:var(--color-${c})"></i><div><div class="t-label-sm">${c}</div><code class="muted">${cs.getPropertyValue('--color-' + c).trim()}</code></div></div>`
+        )
+        .join('')
+      document.querySelectorAll('[data-tabs]').forEach((list) =>
+        list.addEventListener('click', (e) => {
+          const t = e.target.closest('.tab')
+          if (!t) return
+          list.querySelectorAll('.tab').forEach((x) => x.setAttribute('aria-selected', x === t))
+        })
+      )
+    </script>
+  </body>
+</html>

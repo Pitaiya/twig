@@ -1,0 +1,25 @@
+{
+  "theme": "Toggle light and dark theme",
+  "sidebar": "Navigation",
+  "reading": "Reading the repositories…",
+  "readFailed": "Could not read the repositories.",
+  "empty": {
+    "title": "No repository open",
+    "hint": "Open the folder of a repository with service.yaml to see its graph and documentation."
+  },
+  "notFound": "Page not found.",
+  "account": {
+    "title": "Sign in to your account",
+    "description": "The account is optional. Without it, twig works only with the repositories on this machine. With it, you also see the graph of your organizations."
+  },
+  "remote": {
+    "loading": "Loading the graph of the organization…",
+    "graphFailed": "Could not load the graph of the organization. Check the connection or choose this machine.",
+    "documentFailed": "Could not load the document of the organization.",
+    "readOnly": "Read from {{repository}} at commit {{commit}}, read only. To edit, open the repository on this machine."
+  },
+  "navigation": {
+    "repositories": "Repositories"
+  },
+  "openNavigation": "Open the navigation"
+}

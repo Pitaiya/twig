@@ -1,0 +1,4 @@
+{
+  "extends": "@twig/config/tsconfig/node.json",
+  "include": ["vite.config.ts"]
+}

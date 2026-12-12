@@ -1,0 +1,4 @@
+# The same bytes on every system: formatting and document tests depend on it.
+* text=auto eol=lf
+*.png binary
+*.ico binary

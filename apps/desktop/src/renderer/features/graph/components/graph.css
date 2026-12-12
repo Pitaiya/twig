@@ -1,0 +1,26 @@
+/* The graph takes its colors from the theme, like everything else. */
+.react-flow {
+  --xy-background-color: var(--background);
+  --xy-edge-stroke: var(--input);
+  --xy-edge-stroke-selected: var(--ring);
+  --xy-edge-label-background-color: var(--background);
+  --xy-edge-label-color: var(--muted-foreground);
+  --xy-controls-button-background-color: var(--card);
+  --xy-controls-button-background-color-hover: var(--accent);
+  --xy-controls-button-color: var(--foreground);
+  --xy-controls-button-border-color: var(--border);
+  --xy-attribution-background-color: transparent;
+}
+
+.react-flow__handle {
+  opacity: 0;
+}
+
+.react-flow__edge.relation-affects .react-flow__edge-path {
+  stroke-dasharray: 8 4;
+}
+
+.react-flow__edge.relation-documents .react-flow__edge-path,
+.react-flow__edge.relation-belongs .react-flow__edge-path {
+  stroke-dasharray: 2 4;
+}

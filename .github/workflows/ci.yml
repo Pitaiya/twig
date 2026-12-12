@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TURBO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  check:
+    name: Check and end to end (Linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CONTRACTS_DIR: ${{ github.workspace }}/.contracts
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      # The API clients are generated at build time from the private contracts.
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: Pitaiya/contracts
+          token: ${{ secrets.CONTRACTS_READ_TOKEN }}
+          path: .contracts
+          sparse-checkout: openapi
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      # Formatting, lint, translations, types, tests with coverage and builds.
+      - run: pnpm check
+      - run: pnpm --filter @twig/web exec playwright install --with-deps chromium
+      # Ubuntu blocks the user namespaces the Electron sandbox needs.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: xvfb-run --auto-servernum pnpm e2e
+
+  desktop-windows:
+    name: Desktop (Windows)
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec turbo run test e2e --filter=@twig/desktop --concurrency=1

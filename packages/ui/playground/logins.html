@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>twig — Login: três alternativas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <style>
+      .wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: var(--space-12) var(--space-8);
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-12);
+      }
+      .alt {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+      }
+      .alt-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--space-4);
+      }
+      iframe {
+        width: 100%;
+        height: 900px;
+        border: var(--border-width) solid var(--color-border);
+        border-radius: var(--radius-box);
+        background: var(--color-background);
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <a class="link t-body-sm" href="index.html">← Playground</a>
+        <h1 class="t-display" style="margin-top: 8px">Login: três alternativas</h1>
+        <p class="muted">
+          Mesmo conteúdo (e-mail, senha, GitHub, Google, criar conta), três direções visuais.
+        </p>
+      </header>
+
+      <section class="alt">
+        <div class="alt-head">
+          <h2 class="t-heading">A · Sementes</h2>
+          <a class="link t-body-sm" href="login-a.html" target="_blank">Abrir sozinha</a>
+        </div>
+        <p class="t-body-sm muted">
+          Card centralizado sobre sementes de pitaya num leve brilho rosa; e-mail primeiro, OAuth
+          abaixo.
+        </p>
+        <iframe src="login-a.html" title="Login A: Sementes"></iframe>
+      </section>
+
+      <section class="alt">
+        <div class="alt-head">
+          <h2 class="t-heading">B · Vitrine</h2>
+          <a class="link t-body-sm" href="login-b.html" target="_blank">Abrir sozinha</a>
+        </div>
+        <p class="t-body-sm muted">
+          Tela dividida: painel da marca com folhas da logo à esquerda, formulário à direita; abaixo
+          de 900px fica só o formulário.
+        </p>
+        <iframe src="login-b.html" title="Login B: Vitrine"></iframe>
+      </section>
+
+      <section class="alt">
+        <div class="alt-head">
+          <h2 class="t-heading">C · Brincalhão</h2>
+          <a class="link t-body-sm" href="login-c.html" target="_blank">Abrir sozinha</a>
+        </div>
+        <p class="t-body-sm muted">
+          Pitaya gigante espiando por cima do card, fundo de triângulos de folha na diagonal; OAuth
+          primeiro, depois e-mail.
+        </p>
+        <iframe src="login-c.html" title="Login C: Brincalhão"></iframe>
+      </section>
+    </div>
+  </body>
+</html>

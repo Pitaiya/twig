@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>twig — Página não encontrada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body data-page="none">
+    <div class="app">
+      <main class="content">
+        <div class="content-inner">
+          <!-- not found: inside the shell, so the way back is right there -->
+          <section class="empty state" data-view="404">
+            <i data-lucide="map-pin-off"></i>
+            <h1 class="t-heading">Essa página não existe</h1>
+            <p>O endereço pode ter mudado ou estar incompleto.</p>
+            <a class="btn btn-primary" href="app.html" style="margin-top: 24px"
+              >Voltar aos débitos</a
+            >
+          </section>
+          <!-- the app broke: say what, not why; details go to the console -->
+          <section class="empty state state-danger" data-view="crash" role="alert" hidden>
+            <i data-lucide="cloud-alert"></i>
+            <h1 class="t-heading">Algo deu errado do nosso lado</h1>
+            <p>
+              Recarregar a página costuma resolver. Se continuar, conte para a gente em Ajuda e
+              feedback.
+            </p>
+            <button class="btn btn-secondary" style="margin-top: 24px" onclick="location.reload()">
+              <i data-lucide="rotate-cw"></i>Recarregar a página
+            </button>
+          </section>
+        </div>
+      </main>
+    </div>
+    <label class="proto"
+      >Estado
+      <select id="view">
+        <option value="404">Página não encontrada</option>
+        <option value="crash">Erro inesperado</option>
+      </select>
+    </label>
+    <script src="brands.js"></script>
+    <script src="shell.js"></script>
+    <script>
+      const view = document.getElementById('view')
+      const show = () =>
+        document
+          .querySelectorAll('[data-view]')
+          .forEach((el) => (el.hidden = el.dataset.view !== view.value))
+      view.value = new URLSearchParams(location.search).get('view') || '404'
+      view.addEventListener('change', show)
+      show()
+    </script>
+  </body>
+</html>

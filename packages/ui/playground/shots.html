@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>twig — Shots de cor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <style>
+      .page {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .stack {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .shot {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .shot-head {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+      .frame {
+        width: 100%;
+        height: 820px;
+        border: 2px solid var(--color-border);
+        border-radius: var(--radius-box);
+        overflow: hidden;
+        background: var(--color-background);
+      }
+      .frame iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="stack">
+        <a class="link t-body-sm" href="index.html">← Voltar</a>
+        <h1 class="t-display">Shots de cor</h1>
+        <p class="muted">
+          A mesma tela de dívidas em três papéis para rosa e verde. Superfícies, perigo, criticidade
+          e formas são iguais nas três.
+        </p>
+      </header>
+
+      <section class="shot">
+        <div class="shot-head">
+          <span class="badge">A</span>
+          <h2 class="t-heading">Rosa conduz</h2>
+        </div>
+        <div class="frame">
+          <iframe
+            src="debts.html?variant=a"
+            title="Variante A: Rosa conduz"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <p class="t-body-sm muted">
+          Rosa é a cor de ação: botões primários, ícone da navegação ativa, destaque da aba
+          selecionada, links e seleção; verde só para sucesso, progresso e dívida resolvida.
+        </p>
+      </section>
+
+      <hr class="divider" />
+
+      <section class="shot">
+        <div class="shot-head">
+          <span class="badge">B</span>
+          <h2 class="t-heading">Verde conduz</h2>
+        </div>
+        <div class="frame">
+          <iframe
+            src="debts.html?variant=b"
+            title="Variante B: Verde conduz"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <p class="t-body-sm muted">
+          Verde é a cor de ação: botões primários em success com texto escuro e relevo success-lip,
+          links, seleção e item ativo em verde; rosa só na logo, no anel de foco e em pequenos
+          destaques.
+        </p>
+      </section>
+
+      <hr class="divider" />
+
+      <section class="shot">
+        <div class="shot-head">
+          <span class="badge">C</span>
+          <h2 class="t-heading">Equilibrado</h2>
+        </div>
+        <div class="frame">
+          <iframe
+            src="debts.html?variant=c"
+            title="Variante C: Equilibrado"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <p class="t-body-sm muted">
+          Rosa para navegação, seleção, marca e links; verde para as ações construtivas principais
+          (Registrar e Resolver dívida) e para o progresso.
+        </p>
+      </section>
+    </div>
+  </body>
+</html>

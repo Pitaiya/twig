@@ -1,0 +1,46 @@
+{
+  "back": "Voltar ao grafo",
+  "loading": "Abrindo o documento…",
+  "failed": "Não foi possível abrir o documento.",
+  "metadata": "Metadados (não editáveis aqui)",
+  "text": "Texto do documento",
+  "source": "Código Markdown",
+  "toSource": "Modo texto",
+  "toVisual": "Modo visual",
+  "save": "Salvar",
+  "saving": "Salvando…",
+  "saved": "Salvo",
+  "unsaved": "Alterações não salvas",
+  "textOnly": "Este documento só pode ser editado em modo texto.",
+  "changedOnDisk": "O arquivo mudou no disco desde que foi aberto. Ao salvar, você verá as diferenças antes de qualquer gravação.",
+  "problem": {
+    "managed": "Um trecho mantido pela Pitaiya está diferente do arquivo em disco. Nada foi gravado.",
+    "missing": "O arquivo não está mais disponível. Nada foi gravado.",
+    "unwritable": "Não foi possível gravar o arquivo (somente leitura ou em uso).",
+    "too-large": "O documento passa de 1 MB e não foi gravado.",
+    "unknown": "Não foi possível salvar."
+  },
+  "conflict": {
+    "title": "O arquivo mudou no disco",
+    "description": "Nada foi gravado. Linhas com − estão no disco agora; linhas com + são as suas. Os metadados do disco são sempre mantidos.",
+    "differences": "Diferenças",
+    "gap_one": "… {{count}} linha igual",
+    "gap_other": "… {{count}} linhas iguais",
+    "keep": "Voltar a editar",
+    "takeDisk": "Descartar as minhas e abrir a do disco",
+    "overwrite": "Gravar a minha por cima"
+  },
+  "inexact": {
+    "title": "Confira antes de salvar",
+    "description": "O editor visual não garante que o arquivo será lido como você está vendo.",
+    "review": "Revisar no modo texto",
+    "anyway": "Salvar assim mesmo"
+  },
+  "leave": {
+    "title": "Descartar alterações?",
+    "description": "O documento tem alterações que não foram salvas.",
+    "keep": "Continuar editando",
+    "discard": "Descartar"
+  },
+  "readOnlyLabel": "Texto do documento, somente leitura"
+}

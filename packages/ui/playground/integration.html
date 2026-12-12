@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>twig — Integração</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      .detail-head {
+        display: flex;
+        align-items: center;
+        gap: var(--space-4);
+        flex-wrap: wrap;
+      }
+      .detail-head .logo {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        border-radius: var(--radius-box);
+        background: var(--color-surface-raised);
+      }
+      .detail-head .logo .mark-icon {
+        width: 30px;
+        height: 30px;
+      }
+      .detail-head .titles {
+        flex: 1;
+        min-width: 0;
+      }
+      .detail-head .titles p {
+        margin: 2px 0 0;
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        font: 600 13px/1.45 var(--font-sans);
+        color: var(--color-text-muted);
+      }
+      .detail-head .btn {
+        margin-bottom: 0;
+      }
+      .status-on {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 700;
+        color: var(--color-success);
+      }
+      .status-on::before {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        gap: var(--space-8);
+        align-items: start;
+      }
+      .layout > div {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-8);
+        min-width: 0;
+      }
+      .block h2 {
+        margin: 0 0 var(--space-3);
+        font: 800 18px/1.3 var(--font-sans);
+      }
+      .block > p {
+        margin: 0;
+        color: var(--color-text-muted);
+      }
+      .block .block-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        margin-bottom: var(--space-3);
+      }
+      .block .block-head h2 {
+        margin: 0;
+      }
+      .block .block-head .btn {
+        margin-bottom: 0;
+      }
+      .never .lucide {
+        color: var(--color-danger) !important;
+      }
+      .summary {
+        position: sticky;
+        top: var(--space-6);
+        padding: 4px 16px;
+      }
+      .summary dl {
+        margin: 0;
+      }
+      .summary div {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 12px 0;
+      }
+      .summary div + div {
+        border-top: var(--border-width) solid var(--color-border);
+      }
+      .summary dt {
+        font: 600 12px/1.35 var(--font-sans);
+        color: var(--color-text-muted);
+      }
+      .summary dd {
+        margin: 0;
+        font: 700 15px/1.35 var(--font-sans);
+      }
+      .repo-table .switch {
+        display: block;
+      }
+      .repo-table td:not(:first-child),
+      .repo-table th:not(:first-child) {
+        width: 130px;
+      }
+      .table-note {
+        margin: var(--space-3) 0 0;
+        font: 500 13px/1.45 var(--font-sans);
+        color: var(--color-text-muted);
+      }
+      .alert .btn {
+        margin: 8px 0 0;
+      }
+      [data-when][hidden] {
+        display: none !important;
+      }
+      @media (max-width: 1023px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .summary {
+          position: static;
+        }
+      }
+      @media (max-width: 639px) {
+        .detail-head .btn {
+          width: 100%;
+        }
+        .repo-table td:not(:first-child),
+        .repo-table th:not(:first-child) {
+          width: 92px;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="integrations">
+    <div class="app">
+      <main class="content">
+        <div class="content-inner" id="page">
+          <a class="back" href="integrations.html"><i data-lucide="arrow-left"></i>Integrações</a>
+          <div class="alert alert-danger" role="alert" id="refused" hidden>
+            <i data-lucide="circle-x"></i>
+            <div>
+              <strong>O GitHub não foi conectado.</strong> A instalação foi cancelada ou recusada no
+              GitHub. Nada mudou na organização.
+              <div>
+                <button class="btn btn-secondary btn-compact" data-connect>Tentar de novo</button>
+              </div>
+            </div>
+          </div>
+          <header class="detail-head">
+            <span class="logo" id="logo"></span>
+            <div class="titles">
+              <h1 class="t-heading" id="name"></h1>
+              <p id="subtitle"></p>
+            </div>
+            <div id="head-action"></div>
+          </header>
+          <p class="owner-note" id="member-note" hidden>
+            <i data-lucide="lock"></i>Só donos da organização conectam e mudam integrações. Você vê
+            tudo em modo leitura.
+          </p>
+          <div class="layout">
+            <div>
+              <section class="block">
+                <h2>Sobre</h2>
+                <p id="about"></p>
+              </section>
+              <section class="block" id="perms-block">
+                <h2>O que a Pitaiya pode fazer</h2>
+                <div class="rows" id="perms"></div>
+              </section>
+
+              <!-- GitHub only -->
+              <section class="block" data-when="github-connected">
+                <div class="block-head">
+                  <h2>Contas conectadas</h2>
+                  <button class="btn btn-secondary btn-compact owner-only" data-connect>
+                    <i data-lucide="plus"></i>Conectar outra conta
+                  </button>
+                </div>
+                <div class="rows">
+                  <div class="row">
+                    <span class="row-icon" data-brand="github"></span>
+                    <div class="row-text">
+                      <strong>pitaiya</strong><span>Organização no GitHub · 12 repositórios</span>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <span class="row-icon" data-brand="github"></span>
+                    <div class="row-text">
+                      <strong>ana-lima</strong><span>Pessoa no GitHub · 2 repositórios</span>
+                    </div>
+                    <span class="badge crit-high"><span class="dot"></span>Suspensa</span>
+                  </div>
+                </div>
+                <p class="table-note">
+                  Uma instalação suspensa não comenta nem cria checks. Reative o app nas
+                  configurações da conta no GitHub.
+                </p>
+              </section>
+              <section class="block" data-when="github-connected">
+                <h2>Repositórios</h2>
+                <div class="table-wrap">
+                  <table class="table repo-table">
+                    <thead>
+                      <tr>
+                        <th>Repositório</th>
+                        <th>Comentar PRs</th>
+                        <th>Check Run</th>
+                      </tr>
+                    </thead>
+                    <tbody id="repos"></tbody>
+                  </table>
+                </div>
+                <p class="table-note">
+                  Para incluir ou tirar um repositório, mude o acesso do app no GitHub. O Check Run
+                  só bloqueia o merge se for marcado como obrigatório na proteção de branch.
+                </p>
+              </section>
+              <section class="block owner-only" data-when="connected">
+                <h2>Desconectar</h2>
+                <div class="rows danger-zone">
+                  <div class="row">
+                    <div class="row-text">
+                      <strong id="disconnect-title">Desconectar da organização</strong>
+                      <span id="disconnect-text"
+                        >Os débitos já encontrados continuam. A Pitaiya para de ler os repositórios
+                        e de comentar os PRs.</span
+                      >
+                    </div>
+                    <button class="btn btn-danger-outline btn-compact" id="disconnect">
+                      Desconectar no GitHub<i data-lucide="arrow-up-right"></i>
+                    </button>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <aside class="card summary" aria-label="Resumo">
+              <dl id="summary"></dl>
+            </aside>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <label class="proto"
+      >Estado
+      <select id="state">
+        <option value="github">GitHub conectado</option>
+        <option value="github-none">GitHub sem conexão</option>
+        <option value="github-refused">GitHub: volta recusada</option>
+        <option value="jira">Jira (disponível)</option>
+        <option value="gitlab">GitLab (em breve)</option>
+      </select>
+      Ver como
+      <select id="role">
+        <option value="owner">Dono</option>
+        <option value="member">Membro</option>
+      </select>
+    </label>
+
+    <script src="brands.js"></script>
+    <script src="integrations-data.js"></script>
+    <script src="shell.js"></script>
+    <script>
+      const repos = [
+        ['pitaiya/billing-api', true, true],
+        ['pitaiya/auth-service', true, false],
+        ['pitaiya/web', true, true],
+        ['pitaiya/reports', false, false],
+        ['ana-lima/dotfiles', false, false]
+      ]
+      document.getElementById('repos').innerHTML = repos
+        .map(
+          ([name, comments, check]) => `
+          <tr>
+            <td><span class="service">${name}</span></td>
+            <td><input type="checkbox" role="switch" class="switch" aria-label="Comentar PRs em ${name}" ${comments ? 'checked' : ''} /></td>
+            <td><input type="checkbox" role="switch" class="switch" aria-label="Check Run em ${name}" ${check ? 'checked' : ''} /></td>
+          </tr>`
+        )
+        .join('')
+
+      const params = new URLSearchParams(location.search)
+      const stateSelect = document.getElementById('state')
+      const roleSelect = document.getElementById('role')
+
+      const show = () => {
+        const state = stateSelect.value
+        const id = state.split('-')[0]
+        const it = INTEGRATIONS.find((i) => i.id === id)
+        const connected = id === 'github' && (state === 'github' || state === 'github-refused-ok')
+        const owner = roleSelect.value === 'owner'
+        document.title = `twig — ${it.name}`
+        document.getElementById('logo').innerHTML = brandSvg(it.id)
+        document.getElementById('name').textContent = it.name
+        document.getElementById('subtitle').innerHTML = `${CATEGORIES[it.category]} · ${
+          connected
+            ? '<span class="status-on">Conectada a Pitaiya</span>'
+            : it.status === 'soon'
+              ? '<span class="badge">Em breve</span>'
+              : 'Não conectada'
+        }`
+        document.getElementById('about').textContent =
+          it.about || `${it.summary} Ainda não dá para conectar o ${it.name}.`
+        document.getElementById('perms-block').hidden = !it.can
+        document.getElementById('perms').innerHTML = it.can
+          ? it.can
+              .map(
+                ([icon, text]) =>
+                  `<div class="row"><i data-lucide="${icon}"></i><div class="row-text"><strong>${text}</strong></div></div>`
+              )
+              .join('') +
+            it.never
+              .map(
+                (text) =>
+                  `<div class="row never"><i data-lucide="ban"></i><div class="row-text"><strong>${text}</strong></div></div>`
+              )
+              .join('')
+          : ''
+        const action = document.getElementById('head-action')
+        action.innerHTML = !owner
+          ? ''
+          : connected
+            ? `<a class="btn btn-secondary" href="#" data-soon="No app de verdade, isso abre as configurações do app no GitHub.">Gerenciar no GitHub<i data-lucide="arrow-up-right"></i></a>`
+            : it.status === 'soon'
+              ? ''
+              : `<button class="btn btn-primary" data-connect>Conectar o ${it.name}</button>`
+        document
+          .querySelectorAll('[data-when="github-connected"]')
+          .forEach((el) => (el.hidden = !connected))
+        document
+          .querySelectorAll('[data-when="connected"]')
+          .forEach((el) => (el.hidden = !connected))
+        document
+          .querySelectorAll('.owner-only')
+          .forEach((el) => el.classList.toggle('is-hidden-role', !owner))
+        document.querySelectorAll('.owner-only').forEach((el) => {
+          if (!owner) el.hidden = true
+          else if (!el.dataset.when) el.hidden = false
+        })
+        document.querySelectorAll('.repo-table .switch').forEach((s) => (s.disabled = !owner))
+        document.getElementById('member-note').hidden = owner
+        document.getElementById('refused').hidden = state !== 'github-refused'
+        const rows = connected
+          ? [
+              ['Categoria', CATEGORIES[it.category]],
+              ['Vale para', 'Toda a organização Pitaiya'],
+              ['Conectada por', it.meta.by],
+              ['Desde', it.meta.since],
+              ['Alcance', it.meta.detail]
+            ]
+          : [
+              ['Categoria', CATEGORIES[it.category]],
+              ['Vale para', 'Toda a organização Pitaiya'],
+              ['Situação', it.status === 'soon' ? 'Em breve' : 'Não conectada']
+            ]
+        document.getElementById('summary').innerHTML = rows
+          .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`)
+          .join('')
+        refreshIcons()
+        const url = new URL(location)
+        url.searchParams.set('id', state)
+        history.replaceState(null, '', url)
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('[data-connect]')) return
+        const id = stateSelect.value.split('-')[0]
+        if (id === 'github') {
+          toast(
+            'No app de verdade, isso leva ao GitHub para instalar o app na organização.',
+            'neutral'
+          )
+        } else {
+          toast(
+            `A integração com o ${INTEGRATIONS.find((i) => i.id === id).name} ainda não está pronta.`,
+            'neutral'
+          )
+        }
+      })
+      document
+        .getElementById('disconnect')
+        .addEventListener('click', () =>
+          toast(
+            'No app de verdade, isso abre as configurações do app no GitHub, onde ele é removido.',
+            'neutral'
+          )
+        )
+      document.querySelector('.repo-table').addEventListener('change', (e) => {
+        if (e.target.matches('.switch')) toast('Configuração do repositório salva.')
+      })
+
+      const wanted = params.get('id') || 'github'
+      const fromCatalog = { github: 'github', jira: 'jira', linear: 'jira', gitlab: 'gitlab' }
+      stateSelect.value = [...stateSelect.options].some((o) => o.value === wanted)
+        ? wanted
+        : INTEGRATIONS.find((i) => i.id === wanted)?.status === 'soon'
+          ? 'gitlab'
+          : fromCatalog[wanted] || 'github'
+      // the catalog links to real ids; show them even when the switcher lacks one
+      const realId = INTEGRATIONS.some((i) => i.id === wanted) ? wanted : null
+      if (realId && !stateSelect.querySelector(`option[value="${realId}"]`)) {
+        stateSelect.insertAdjacentHTML(
+          'beforeend',
+          `<option value="${realId}">${INTEGRATIONS.find((i) => i.id === realId).name}</option>`
+        )
+        stateSelect.value = realId
+      }
+      roleSelect.value = localStorage.getItem('proto-role') || 'owner'
+      stateSelect.addEventListener('change', show)
+      roleSelect.addEventListener('change', () => {
+        localStorage.setItem('proto-role', roleSelect.value)
+        show()
+      })
+      show()
+    </script>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+{
+  "failure": {
+    "session": "Sua sessão expirou. Entre de novo para continuar.",
+    "server": "Não conseguimos concluir agora. O problema é do nosso lado; tente de novo em alguns instantes.",
+    "offline": "Você está sem internet. Confira a conexão e tente de novo."
+  },
+  "load": {
+    "what": {
+      "debts": "seus débitos",
+      "integrations": "as integrações",
+      "organizations": "suas organizações",
+      "members": "os membros",
+      "repositories": "os repositórios"
+    },
+    "offline": {
+      "title": "Você está sem internet",
+      "description": "Quando a conexão voltar, a gente carrega {{what}} de novo.",
+      "waiting": "Esperando a conexão"
+    },
+    "server": {
+      "title": "Não conseguimos carregar {{what}}",
+      "description": "O problema é do nosso lado. Tente de novo em alguns instantes."
+    },
+    "session": {
+      "title": "Sua sessão expirou",
+      "description": "Por segurança, entre de novo para continuar de onde parou.",
+      "action": "Entrar"
+    }
+  },
+  "soon": {
+    "import": "A importação de planilhas ainda não está pronta.",
+    "kanban": "Criar tarefas no kanban ainda não está pronto.",
+    "link": "Vincular tarefas do kanban ainda não está pronto.",
+    "assign": "Atribuir responsável ainda não está pronto.",
+    "integration": "Essa integração ainda não está pronta.",
+    "renameOrganization": "Renomear a organização ainda não está pronto.",
+    "deleteOrganization": "Excluir a organização ainda não está pronto.",
+    "photo": "Trocar a foto ainda não está pronto.",
+    "name": "Salvar o nome ainda não está pronto.",
+    "password": "Trocar a senha ainda não está pronto.",
+    "sessions": "Sair das outras sessões ainda não está pronto.",
+    "export": "Exportar os dados ainda não está pronto.",
+    "deleteAccount": "Excluir a conta ainda não está pronto.",
+    "feedback": "O envio de feedback ainda não está pronto.",
+    "docs": "A documentação ainda não está pronta.",
+    "terms": "Os Termos de uso ainda não foram publicados.",
+    "privacy": "A Política de privacidade ainda não foi publicada."
+  },
+  "loading": "Carregando…",
+  "retry": "Tentar de novo",
+  "close": "Fechar",
+  "cancel": "Cancelar",
+  "copy": "Copiar",
+  "copied": "Copiado.",
+  "save": "Salvar",
+  "comingSoon": "Em breve",
+  "ownersOnly": "Só donos da organização mudam isso."
+}

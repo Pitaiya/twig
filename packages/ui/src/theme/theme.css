@@ -1,0 +1,263 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/nunito';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Classes used by the components of this package. */
+@source '../components';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Values come from packages/ui/DESIGN.md, the source of truth. Change a value
+ * there first, then here. The app is dark only for now: the `.dark` block is the
+ * identity, and `:root` keeps neutral light values for the light mode to come.
+ */
+:root {
+  color-scheme: light;
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.21 0.006 286);
+  --card: oklch(1 0 0);
+  --popover: oklch(0.97 0.003 286);
+  --muted: oklch(0.955 0.003 286);
+  --muted-foreground: oklch(0.47 0.012 286);
+  --primary: oklch(0.31 0.012 286);
+  --primary-hover: oklch(0.38 0.012 286);
+  --primary-lip: oklch(0.2 0.012 286);
+  --primary-foreground: oklch(0.985 0 0);
+  --primary-text: oklch(0.31 0.012 286);
+  --accent: oklch(0.93 0.006 286);
+  --success: oklch(0.5 0.12 140);
+  --success-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.51 0.18 27);
+  --destructive-hover: oklch(0.56 0.18 27);
+  --destructive-lip: oklch(0.4 0.16 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.89 0.005 286);
+  --input: oklch(0.65 0.01 286);
+  --input-hover: oklch(0.6 0.01 286);
+  --ring: oklch(0.55 0.1 260);
+  --overlay: oklch(0 0 0 / 0.4);
+  --seed: oklch(0.21 0.006 286 / 0.06);
+  --seed-light: oklch(1 0 0 / 0.5);
+
+  --criticality-low: oklch(0.5 0.12 145);
+  --criticality-medium: oklch(0.55 0.12 85);
+  --criticality-high: oklch(0.55 0.15 55);
+  --criticality-critical: oklch(0.5 0.18 30);
+}
+
+.dark {
+  color-scheme: dark;
+  /* Surfaces: background → surface (card) → surface-raised (popover). */
+  --background: #121314;
+  --card: #1b1c1f;
+  --popover: #25272b;
+  --muted: #25272b;
+  --accent: #25272b;
+  --border: #33363b;
+  --input: #4a4e55;
+  --input-hover: color-mix(in oklab, #4a4e55, white 8%);
+  --foreground: #ecedee;
+  --muted-foreground: #9a9da3;
+
+  /* The pink leads every action; green only celebrates. */
+  --primary: #d6004a;
+  --primary-hover: color-mix(in oklab, #d6004a, white 8%);
+  --primary-lip: #99003a;
+  --primary-foreground: #ffffff;
+  --primary-text: #ff6b9a;
+  --ring: #f91461;
+  --success: #92d16c;
+  --success-foreground: #121314;
+
+  /* Danger is orange-red, far from the brand pink. */
+  --destructive: #ff5a36;
+  --destructive-hover: color-mix(in oklab, #ff5a36, white 8%);
+  --destructive-lip: #b83a1e;
+  --destructive-foreground: #121314;
+  --overlay: oklch(0 0 0 / 0.6);
+  /* Background pattern seeds: very low contrast over background. */
+  --seed: oklch(0.15 0.002 286 / 0.75);
+  --seed-light: oklch(0.94 0.002 286 / 0.045);
+
+  --criticality-low: #92d16c;
+  --criticality-medium: #ffd166;
+  --criticality-high: #ff9f43;
+  --criticality-critical: #ff5a36;
+}
+
+:root {
+  --corner: 1rem;
+  --stroke: 2px;
+  --lip-depth: 4px;
+  --lip-color: var(--border);
+  --typeface-sans: 'Nunito Variable', 'Nunito', system-ui, sans-serif;
+  --typeface-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
+  --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-hover: var(--input-hover);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --color-seed: var(--seed);
+  --color-seed-light: var(--seed-light);
+  --color-criticality-low: var(--criticality-low);
+  --color-criticality-medium: var(--criticality-medium);
+  --color-criticality-high: var(--criticality-high);
+  --color-criticality-critical: var(--criticality-critical);
+
+  --radius-sm: calc(var(--corner) * 0.5);
+  --radius-control: calc(var(--corner) * 0.75);
+  --radius-box: var(--corner);
+  /* No diffuse shadows: depth comes from surface steps and the lip. */
+  --shadow-raised: none;
+
+  --font-sans: var(--typeface-sans);
+  --font-mono: var(--typeface-mono);
+
+  /* A failed attempt: a short horizontal shake (DESIGN.md › Motion). */
+  --animate-shake: shake 300ms ease-in-out;
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    20% {
+      transform: translateX(-6px);
+    }
+    40% {
+      transform: translateX(6px);
+    }
+    60% {
+      transform: translateX(-4px);
+    }
+    80% {
+      transform: translateX(4px);
+    }
+  }
+
+  /* Type scale of DESIGN.md. */
+  --text-display: 2rem;
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.02em;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.2;
+  --text-heading--letter-spacing: -0.01em;
+  --text-title: 1.125rem;
+  --text-title--line-height: 1.3;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.45;
+  --text-field-label: 0.875rem;
+  --text-field-label--line-height: 1.3;
+  --text-label: 0.9375rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.01em;
+  --text-label-sm: 0.8125rem;
+  --text-label-sm--line-height: 1;
+  --text-label-sm--letter-spacing: 0.01em;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.35;
+}
+
+/* Outline width is part of the identity, so components never hardcode it. */
+@utility frame {
+  border-style: solid;
+  border-width: var(--stroke);
+}
+
+/*
+ * The lip: a solid bottom edge outside the element, only on clickables. Set
+ * `--lip-color` (and `--lip-depth` for compact controls) on the element.
+ */
+@utility lip {
+  box-shadow: 0 var(--lip-depth) 0 var(--lip-color);
+  margin-bottom: var(--lip-depth);
+  transition:
+    transform 100ms ease-out,
+    box-shadow 100ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
+
+  &:active:not(:disabled, [aria-disabled='true']) {
+    transform: translateY(var(--lip-depth));
+    box-shadow: none;
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    box-shadow: none;
+    transform: translateY(var(--lip-depth));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active:not(:disabled, [aria-disabled='true']),
+    &:disabled {
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--typeface-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--input);
+    border-radius: 9999px;
+    border: 2px solid var(--background);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 1.5s !important;
+    }
+  }
+}

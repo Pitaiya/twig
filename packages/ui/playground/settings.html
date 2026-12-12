@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>twig — Configurações</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      .tabs-line {
+        border-bottom: var(--border-width) solid var(--color-border);
+        padding-bottom: var(--space-4);
+      }
+      .tabs-line .tabs {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      .tabs-line .tab {
+        white-space: nowrap;
+        flex: none;
+      }
+      .profile {
+        display: flex;
+        align-items: center;
+        gap: var(--space-4);
+      }
+      .avatar-lg {
+        width: 64px;
+        height: 64px;
+        font-size: 20px;
+      }
+      .profile .btn {
+        margin-bottom: 0;
+      }
+      .readonly-note {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
+      .readonly-note .lucide {
+        width: 14px;
+        height: 14px;
+      }
+      .row .badge {
+        flex: none;
+      }
+      .mark-tile {
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius-sm);
+        background: var(--color-surface-raised);
+        flex: none;
+      }
+      .mark-tile .mark-icon,
+      .mark-tile .lucide {
+        width: 18px;
+        height: 18px;
+        color: var(--color-text);
+      }
+      .theme-swatch {
+        display: flex;
+        gap: 4px;
+        height: 40px;
+        padding: 6px;
+        border-radius: var(--radius-sm);
+      }
+      .theme-swatch span {
+        border-radius: 4px;
+      }
+      .choice.is-disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: translateY(var(--lip));
+      }
+      .choice.is-disabled:hover {
+        border-color: var(--color-border);
+      }
+      .choice .badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+      }
+    </style>
+  </head>
+  <body data-page="settings">
+    <div class="app">
+      <main class="content">
+        <div class="content-inner">
+          <header class="page-header">
+            <div>
+              <h1 class="t-heading">Configurações</h1>
+              <p class="subtitle muted">Da sua conta. As da organização ficam em Organização.</p>
+            </div>
+          </header>
+          <div class="tabs-line">
+            <div class="tabs" role="tablist" aria-label="Seções" data-tabs>
+              <button class="tab" role="tab" data-tab="profile">Perfil</button>
+              <button class="tab" role="tab" data-tab="preferences">Preferências</button>
+              <button class="tab" role="tab" data-tab="notifications">Notificações</button>
+              <button class="tab" role="tab" data-tab="privacy">Segurança e privacidade</button>
+            </div>
+          </div>
+
+          <!-- profile -->
+          <div data-panel="profile">
+            <section class="section">
+              <div class="section-head">
+                <h2>Foto</h2>
+                <p>Aparece na sidebar, nos membros e em quem conectou cada integração.</p>
+              </div>
+              <div class="section-body">
+                <div class="profile">
+                  <span class="avatar avatar-lg">AL</span>
+                  <button
+                    class="btn btn-secondary btn-compact"
+                    data-soon="Trocar a foto ainda não está pronto."
+                  >
+                    <i data-lucide="upload"></i>Enviar foto
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head">
+                <h2>Seus dados</h2>
+                <p>Como o time vê você.</p>
+              </div>
+              <div class="section-body">
+                <div class="field">
+                  <label class="field-label" for="name">Nome</label>
+                  <input class="input" id="name" value="Ana Lima" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="email">E-mail</label>
+                  <input class="input" id="email" value="ana@pitaiya.dev" readonly />
+                  <span class="field-hint readonly-note"
+                    ><i data-lucide="lock"></i>Vem da forma de entrar da sua conta e não muda
+                    aqui.</span
+                  >
+                </div>
+                <div>
+                  <button class="btn btn-primary" data-soon="Salvar o nome ainda não está pronto.">
+                    Salvar
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- preferences -->
+          <div data-panel="preferences" hidden>
+            <section class="section">
+              <div class="section-head">
+                <h2>Idioma</h2>
+                <p>Vale para a interface e para os e-mails.</p>
+              </div>
+              <div class="section-body">
+                <div class="field" style="max-width: 320px">
+                  <label class="field-label sr-only" for="lang">Idioma</label>
+                  <span class="select"
+                    ><select class="input" id="lang">
+                      <option>Português (Brasil)</option>
+                      <option>English</option></select
+                    ><i data-lucide="chevron-down"></i
+                  ></span>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head">
+                <h2>Tema</h2>
+                <p>O twig nasceu escuro. O claro vem depois.</p>
+              </div>
+              <div class="section-body">
+                <fieldset class="choices two" style="max-width: 480px">
+                  <legend class="sr-only">Tema</legend>
+                  <label class="choice">
+                    <input type="radio" name="theme" value="dark" checked />
+                    <span class="theme-swatch" style="background: #121314"
+                      ><span style="flex: 1; background: #1b1c1f"></span
+                      ><span style="width: 16px; background: #d6004a"></span
+                    ></span>
+                    <strong>Escuro</strong>
+                  </label>
+                  <label class="choice is-disabled" aria-disabled="true">
+                    <input type="radio" name="theme" value="light" disabled />
+                    <span class="badge">Em breve</span>
+                    <span class="theme-swatch" style="background: #f4f4f5"
+                      ><span style="flex: 1; background: #ffffff"></span
+                      ><span style="width: 16px; background: #d6004a"></span
+                    ></span>
+                    <strong>Claro</strong>
+                  </label>
+                </fieldset>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head">
+                <h2>Datas</h2>
+                <p>Como os prazos aparecem na tabela.</p>
+              </div>
+              <div class="section-body">
+                <fieldset class="choices two" style="max-width: 480px">
+                  <legend class="sr-only">Formato de data</legend>
+                  <label class="choice">
+                    <input type="radio" name="date" value="short" checked />
+                    <strong>28 nov</strong><span>Curta, com o ano só quando não é o atual</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="date" value="numeric" />
+                    <strong>28/11/2026</strong><span>Numérica, sempre com o ano</span>
+                  </label>
+                </fieldset>
+              </div>
+            </section>
+          </div>
+
+          <!-- notifications -->
+          <div data-panel="notifications" hidden>
+            <div class="alert alert-info">
+              <i data-lucide="info"></i>
+              <div>
+                Os e-mails ainda não são enviados. Suas escolhas ficam guardadas neste navegador até
+                lá.
+              </div>
+            </div>
+            <section class="section" style="padding-top: 24px">
+              <div class="section-head">
+                <h2>Por e-mail</h2>
+                <p>Para ana@pitaiya.dev, das organizações em que você está.</p>
+              </div>
+              <div class="section-body">
+                <div class="rows" id="notify">
+                  <label class="row">
+                    <i data-lucide="siren"></i>
+                    <span class="row-text"
+                      ><strong>Débito crítico novo</strong
+                      ><span>Quando o scan ou alguém registra um débito crítico.</span></span
+                    >
+                    <input type="checkbox" role="switch" class="switch" checked />
+                  </label>
+                  <label class="row">
+                    <i data-lucide="calendar-clock"></i>
+                    <span class="row-text"
+                      ><strong>Prazo perto de vencer</strong
+                      ><span>3 dias antes do prazo de um débito aberto.</span></span
+                    >
+                    <input type="checkbox" role="switch" class="switch" checked />
+                  </label>
+                  <label class="row">
+                    <i data-lucide="calendar-x"></i>
+                    <span class="row-text"
+                      ><strong>Débito vencido</strong><span>No dia seguinte ao prazo.</span></span
+                    >
+                    <input type="checkbox" role="switch" class="switch" checked />
+                  </label>
+                  <label class="row">
+                    <i data-lucide="newspaper"></i>
+                    <span class="row-text"
+                      ><strong>Resumo semanal</strong
+                      ><span>Toda segunda: o que abriu, venceu e foi resolvido.</span></span
+                    >
+                    <input type="checkbox" role="switch" class="switch" />
+                  </label>
+                  <label class="row">
+                    <i data-lucide="users"></i>
+                    <span class="row-text"
+                      ><strong>Organização</strong
+                      ><span
+                        >Convites, pessoas que entraram ou saíram e integrações novas.</span
+                      ></span
+                    >
+                    <input type="checkbox" role="switch" class="switch" checked />
+                  </label>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- security & privacy -->
+          <div data-panel="privacy" hidden>
+            <section class="section">
+              <div class="section-head">
+                <h2>Formas de entrar</h2>
+                <p>Todas levam à mesma conta, pelo mesmo e-mail.</p>
+              </div>
+              <div class="section-body">
+                <div class="rows">
+                  <div class="row">
+                    <span class="mark-tile"><i data-lucide="mail"></i></span>
+                    <div class="row-text">
+                      <strong>E-mail e senha</strong><span>ana@pitaiya.dev</span>
+                    </div>
+                    <button
+                      class="btn btn-secondary btn-compact"
+                      data-soon="Trocar a senha ainda não está pronto."
+                    >
+                      Trocar senha
+                    </button>
+                  </div>
+                  <div class="row">
+                    <span class="mark-tile" data-brand="google"></span>
+                    <div class="row-text"><strong>Google</strong><span>Conectado</span></div>
+                    <span class="badge crit-low"><span class="dot"></span>Ativo</span>
+                  </div>
+                  <div class="row">
+                    <span class="mark-tile" data-brand="github"></span>
+                    <div class="row-text">
+                      <strong>GitHub</strong><span>Entrar com a conta do GitHub</span>
+                    </div>
+                    <span class="badge">Em breve</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head">
+                <h2>Sessões</h2>
+                <p>Onde sua conta está aberta agora.</p>
+              </div>
+              <div class="section-body">
+                <div class="rows">
+                  <div class="row">
+                    <span class="mark-tile"><i data-lucide="monitor"></i></span>
+                    <div class="row-text">
+                      <strong>Este navegador</strong><span>Chrome no Windows · agora</span>
+                    </div>
+                    <span class="badge crit-low"><span class="dot"></span>Esta sessão</span>
+                  </div>
+                </div>
+                <div>
+                  <button
+                    class="btn btn-secondary btn-compact"
+                    data-soon="Sair das outras sessões ainda não está pronto."
+                  >
+                    <i data-lucide="log-out"></i>Sair de todas as outras sessões
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head">
+                <h2>Seus dados</h2>
+                <p>O que a Pitaiya guarda sobre você e o que você pode levar.</p>
+              </div>
+              <div class="section-body">
+                <div class="rows">
+                  <div class="row">
+                    <span class="mark-tile"><i data-lucide="download"></i></span>
+                    <div class="row-text">
+                      <strong>Exportar meus dados</strong
+                      ><span
+                        >Conta, organizações e débitos que você registrou, num arquivo JSON enviado
+                        por e-mail.</span
+                      >
+                    </div>
+                    <button
+                      class="btn btn-secondary btn-compact"
+                      data-soon="Exportar os dados ainda não está pronto."
+                    >
+                      Pedir exportação
+                    </button>
+                  </div>
+                </div>
+                <div class="legal">
+                  <a href="#" data-soon="Os Termos de uso ainda não foram publicados."
+                    >Termos de uso</a
+                  >
+                  <a href="#" data-soon="A Política de privacidade ainda não foi publicada."
+                    >Política de privacidade</a
+                  >
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head">
+                <h2>Zona de perigo</h2>
+                <p>Não dá para desfazer.</p>
+              </div>
+              <div class="section-body">
+                <div class="rows danger-zone">
+                  <div class="row">
+                    <div class="row-text">
+                      <strong>Excluir minha conta</strong>
+                      <span
+                        >Você sai de todas as organizações. Se for o último dono de alguma, passe a
+                        posse antes.</span
+                      >
+                    </div>
+                    <button class="btn btn-danger-outline btn-compact" data-open="delete-account">
+                      Excluir conta
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div class="overlay" id="delete-account" hidden>
+      <form
+        class="dialog dialog-form"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="delete-title"
+        novalidate
+      >
+        <div class="dialog-head"><h2 class="t-title" id="delete-title">Excluir sua conta?</h2></div>
+        <p class="muted" style="margin: 0">
+          Você sai de todas as organizações e perde o acesso aos débitos. Não dá para desfazer.
+        </p>
+        <div class="field">
+          <label class="field-label" for="confirm-email">Digite seu e-mail para confirmar</label>
+          <input
+            class="input"
+            id="confirm-email"
+            autocomplete="off"
+            placeholder="ana@pitaiya.dev"
+          />
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+          <button
+            type="submit"
+            class="btn btn-danger"
+            id="do-delete"
+            disabled
+            data-soon="Excluir a conta ainda não está pronto."
+          >
+            Excluir minha conta
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script src="brands.js"></script>
+    <script src="shell.js"></script>
+    <script>
+      // notification choices stay in this browser until emails exist
+      const switches = [...document.querySelectorAll('#notify .switch')]
+      const saved = JSON.parse(localStorage.getItem('proto-notify') || 'null')
+      if (saved) switches.forEach((s, i) => (s.checked = saved[i]))
+      switches.forEach((s) =>
+        s.addEventListener('change', () => {
+          localStorage.setItem('proto-notify', JSON.stringify(switches.map((x) => x.checked)))
+          toast('Preferência guardada neste navegador.')
+        })
+      )
+      document.getElementById('lang').addEventListener('change', () => toast('Idioma trocado.'))
+      document
+        .querySelectorAll('input[name="date"]')
+        .forEach((r) => r.addEventListener('change', () => toast('Formato de data guardado.')))
+      document.getElementById('confirm-email').addEventListener('input', (e) => {
+        document.getElementById('do-delete').disabled = e.target.value.trim() !== 'ana@pitaiya.dev'
+      })
+    </script>
+  </body>
+</html>

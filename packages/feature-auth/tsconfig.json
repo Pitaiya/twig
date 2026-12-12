@@ -1,0 +1,4 @@
+{
+  "extends": "@twig/config/tsconfig/react.json",
+  "include": ["src", "testing"]
+}
