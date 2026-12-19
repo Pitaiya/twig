@@ -1,0 +1,46 @@
+{
+  "back": "Back to the graph",
+  "loading": "Opening the document…",
+  "failed": "Could not open the document.",
+  "metadata": "Metadata (not editable here)",
+  "text": "Document text",
+  "source": "Markdown source",
+  "toSource": "Source mode",
+  "toVisual": "Visual mode",
+  "save": "Save",
+  "saving": "Saving…",
+  "saved": "Saved",
+  "unsaved": "Unsaved changes",
+  "textOnly": "This document can only be edited in source mode.",
+  "changedOnDisk": "The file changed on disk since it was opened. When you save, you will see the differences before anything is written.",
+  "problem": {
+    "managed": "A section maintained by Pitaiya differs from the file on disk. Nothing was written.",
+    "missing": "The file is no longer available. Nothing was written.",
+    "unwritable": "Could not write the file (read-only or in use).",
+    "too-large": "The document is over 1 MB and was not written.",
+    "unknown": "Could not save."
+  },
+  "conflict": {
+    "title": "The file changed on disk",
+    "description": "Nothing was written. Lines with − are on disk now; lines with + are yours. The metadata on disk is always kept.",
+    "differences": "Differences",
+    "gap_one": "… {{count}} equal line",
+    "gap_other": "… {{count}} equal lines",
+    "keep": "Keep editing",
+    "takeDisk": "Discard mine and open the one on disk",
+    "overwrite": "Write mine over it"
+  },
+  "inexact": {
+    "title": "Check before saving",
+    "description": "The visual editor cannot guarantee that the file will read as you see it.",
+    "review": "Review in source mode",
+    "anyway": "Save anyway"
+  },
+  "leave": {
+    "title": "Discard changes?",
+    "description": "The document has changes that were not saved.",
+    "keep": "Keep editing",
+    "discard": "Discard"
+  },
+  "readOnlyLabel": "Document text, read only"
+}

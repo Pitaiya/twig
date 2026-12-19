@@ -1,6 +1,14 @@
 out
 dist
+dist-e2e
+release
+coverage
+storybook-static
+playwright-report
+test-results
+.turbo
+.contracts
+**/generated/**
 pnpm-lock.yaml
 LICENSE.md
-tsconfig.json
-tsconfig.*.json
+**/fixtures/**

@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>twig — Organização</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="app.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+      .org-title {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+      }
+      .org-title .org-mark {
+        width: 48px;
+        height: 48px;
+        border-radius: var(--radius-control);
+      }
+      .org-title .org-mark img {
+        width: 32px;
+        height: 32px;
+      }
+      .copy-field {
+        display: flex;
+        gap: var(--space-2);
+      }
+      .copy-field .input {
+        font-family: var(--font-mono);
+        font-size: 13px;
+      }
+      .copy-field .btn {
+        margin-bottom: 0;
+        flex: none;
+      }
+      .members-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        flex-wrap: wrap;
+      }
+      .members-head .btn {
+        margin-bottom: 0;
+      }
+      .person {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        min-width: 0;
+      }
+      .person strong {
+        display: block;
+        font: 700 15px/1.35 var(--font-sans);
+        overflow-wrap: anywhere;
+      }
+      .person span {
+        font: 500 13px/1.45 var(--font-sans);
+        color: var(--color-text-muted);
+      }
+      .members .col-role {
+        width: 140px;
+      }
+      .members .col-joined {
+        width: 140px;
+        color: var(--color-text-muted);
+        white-space: nowrap;
+      }
+      .members .col-actions {
+        width: 64px;
+      }
+      .code-box {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: 12px 14px;
+        border: var(--border-width) dashed var(--color-border-strong);
+        border-radius: var(--radius-control);
+        font: 500 15px/1.5 var(--font-mono);
+        overflow-wrap: anywhere;
+      }
+      .code-box span {
+        flex: 1;
+      }
+      .code-box .btn {
+        margin-bottom: 0;
+        flex: none;
+      }
+      [data-invite-step]:not(.is-shown) {
+        display: none !important;
+      }
+      .tabs-line {
+        border-bottom: var(--border-width) solid var(--color-border);
+        padding-bottom: var(--space-4);
+      }
+      @media (max-width: 639px) {
+        .members thead {
+          display: none;
+        }
+        .members tbody tr {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
+          grid-template-areas:
+            'person actions'
+            'meta meta';
+          gap: var(--space-2);
+          padding: 14px 8px 14px 16px;
+          border-bottom: var(--border-width) solid var(--color-border);
+        }
+        .members tbody tr:last-child {
+          border-bottom: 0;
+        }
+        .members td {
+          display: block;
+          padding: 0 !important;
+          border: 0 !important;
+          width: auto !important;
+        }
+        .members .col-person {
+          grid-area: person;
+        }
+        .members .col-actions {
+          grid-area: actions;
+        }
+        .members .col-role {
+          grid-area: meta;
+        }
+        .members .col-joined {
+          display: none !important;
+        }
+        .copy-field {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body data-page="organization">
+    <div class="app">
+      <main class="content">
+        <div class="content-inner">
+          <header class="page-header">
+            <div class="org-title">
+              <span class="org-mark"><img src="assets/pitaya.svg" alt="" /></span>
+              <div>
+                <h1 class="t-heading" data-org-name>Pitaiya</h1>
+                <p class="subtitle muted">
+                  Configurações da organização · você é <strong id="you-role">Dono</strong>
+                </p>
+              </div>
+            </div>
+          </header>
+
+          <div class="tabs-line">
+            <div class="tabs" role="tablist" aria-label="Seções" data-tabs>
+              <button class="tab" role="tab" data-tab="general">Geral</button>
+              <button class="tab" role="tab" data-tab="members">
+                Membros <span class="badge badge-count">5</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- general -->
+          <div data-panel="general">
+            <section class="section">
+              <div class="section-head">
+                <h2>Identidade</h2>
+                <p>Como a organização aparece para o time e nos endereços.</p>
+              </div>
+              <div class="section-body">
+                <div class="field">
+                  <label class="field-label" for="org-name">Nome</label>
+                  <input class="input owner-input" id="org-name" value="Pitaiya" />
+                </div>
+                <div class="field">
+                  <label class="field-label" for="org-id">Identificador</label>
+                  <div class="copy-field">
+                    <input class="input" id="org-id" value="pitaiya" readonly />
+                    <button class="btn btn-secondary" id="copy-id">
+                      <i data-lucide="copy"></i>Copiar
+                    </button>
+                  </div>
+                  <span class="field-hint"
+                    >Não muda depois de criado. Aparece nos endereços e nas integrações.</span
+                  >
+                </div>
+                <div class="owner-only">
+                  <button
+                    class="btn btn-primary"
+                    data-soon="Renomear a organização ainda não está pronto."
+                  >
+                    Salvar
+                  </button>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head">
+                <h2>Situação</h2>
+                <p>Organizações novas ficam aguardando até a Pitaiya ativar.</p>
+              </div>
+              <div class="section-body">
+                <div class="rows">
+                  <div class="row">
+                    <i data-lucide="badge-check"></i>
+                    <div class="row-text">
+                      <strong>Ativa</strong
+                      ><span>Débitos, integrações e convites funcionando.</span>
+                    </div>
+                    <span class="badge crit-low"><span class="dot"></span>Ativa</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-head">
+                <h2>Zona de perigo</h2>
+                <p>Ações que não dá para desfazer daqui.</p>
+              </div>
+              <div class="section-body">
+                <div class="rows danger-zone">
+                  <div class="row">
+                    <div class="row-text">
+                      <strong>Sair da organização</strong>
+                      <span
+                        >Você perde o acesso aos débitos e às integrações. Para voltar, precisa de
+                        um novo convite.</span
+                      >
+                    </div>
+                    <button class="btn btn-danger-outline btn-compact" data-open="leave">
+                      Sair
+                    </button>
+                  </div>
+                  <div class="row owner-only">
+                    <div class="row-text">
+                      <strong>Excluir organização</strong>
+                      <span>Apaga os débitos e desconecta as integrações de todo mundo.</span>
+                    </div>
+                    <button class="btn btn-danger-outline btn-compact" data-open="delete-org">
+                      Excluir
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- members -->
+          <div data-panel="members" hidden style="display: grid; gap: 16px">
+            <div class="members-head">
+              <p class="muted" style="margin: 0">
+                5 pessoas. Donos convidam, removem e mudam as integrações.
+              </p>
+              <button class="btn btn-primary owner-only" data-open="invite">
+                <i data-lucide="user-plus"></i>Convidar pessoa
+              </button>
+            </div>
+            <p class="owner-note member-only" hidden>
+              <i data-lucide="lock"></i>Só donos convidam e removem pessoas.
+            </p>
+            <div class="table-wrap">
+              <table class="table members" aria-label="Membros">
+                <thead>
+                  <tr>
+                    <th class="col-person">Pessoa</th>
+                    <th class="col-role">Papel</th>
+                    <th class="col-joined">Entrou em</th>
+                    <th class="col-actions"><span class="sr-only">Ações</span></th>
+                  </tr>
+                </thead>
+                <tbody id="members"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- member menu -->
+    <div class="menu row-menu" id="member-menu" role="menu" aria-label="Ações do membro">
+      <button class="menu-item danger" role="menuitem" data-open="remove">
+        <i data-lucide="user-minus"></i>Remover da organização
+      </button>
+    </div>
+
+    <!-- invite: email + role, then the code once -->
+    <div class="overlay" id="invite" hidden>
+      <form
+        class="dialog dialog-form"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="invite-title"
+        novalidate
+      >
+        <div class="dialog-head">
+          <h2 class="t-title" id="invite-title">Convidar pessoa</h2>
+          <button
+            type="button"
+            class="btn btn-ghost btn-compact btn-icon"
+            data-close
+            aria-label="Fechar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div data-invite-step="form" class="dialog-form">
+          <div class="field">
+            <label class="field-label" for="invite-email">E-mail</label>
+            <input class="input" id="invite-email" type="email" placeholder="nome@empresa.com" />
+            <div class="bubble bubble-danger" id="invite-error" role="alert" hidden>
+              <i data-lucide="circle-alert"></i
+              ><span>Esse e-mail não parece completo. Confira e tente de novo.</span>
+            </div>
+          </div>
+          <fieldset class="choices two">
+            <legend class="field-label">Papel</legend>
+            <label class="choice">
+              <input type="radio" name="role" value="member" checked />
+              <span class="kind"><i data-lucide="user-round"></i></span>
+              <strong>Membro</strong>
+              <span>Vê e trata débitos, vê as integrações</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="role" value="owner" />
+              <span class="kind"><i data-lucide="crown"></i></span>
+              <strong>Dono</strong>
+              <span>Também convida, remove e muda integrações</span>
+            </label>
+          </fieldset>
+          <div class="dialog-actions">
+            <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+            <button type="submit" class="btn btn-primary">Gerar convite</button>
+          </div>
+        </div>
+        <div data-invite-step="code" class="dialog-form">
+          <p class="muted" style="margin: 0">
+            Envie este código para <strong id="invited"></strong>. Ele aparece só agora, vale uma
+            vez, até 13 dez, e só para esse e-mail.
+          </p>
+          <div class="code-box">
+            <span>twig-inv-8KQ2-ZP4M-71XD</span>
+            <button type="button" class="btn btn-secondary btn-compact" id="copy-code">
+              <i data-lucide="copy"></i>Copiar
+            </button>
+          </div>
+          <div class="dialog-actions">
+            <button type="button" class="btn btn-primary" data-close>Pronto</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- confirmations -->
+    <div class="overlay" id="remove" hidden>
+      <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="remove-title">
+        <div class="dialog-head">
+          <h2 class="t-title" id="remove-title">Remover <span id="remove-who"></span>?</h2>
+        </div>
+        <p class="muted" style="margin: 0">
+          A pessoa perde o acesso a Pitaiya na hora. Para voltar, precisa de um novo convite.
+        </p>
+        <div class="dialog-actions">
+          <button class="btn btn-secondary" data-close>Cancelar</button>
+          <button class="btn btn-danger" id="do-remove">Remover</button>
+        </div>
+      </div>
+    </div>
+    <div class="overlay" id="leave" hidden>
+      <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="leave-title">
+        <div class="dialog-head"><h2 class="t-title" id="leave-title">Sair de Pitaiya?</h2></div>
+        <p class="muted" style="margin: 0">
+          Você perde o acesso aos débitos e às integrações. Para voltar, precisa de um novo convite.
+        </p>
+        <div class="dialog-actions">
+          <button class="btn btn-secondary" data-close>Cancelar</button>
+          <button class="btn btn-danger" id="do-leave">Sair da organização</button>
+        </div>
+      </div>
+    </div>
+    <div class="overlay" id="delete-org" hidden>
+      <form
+        class="dialog dialog-form"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="delete-title"
+        novalidate
+      >
+        <div class="dialog-head"><h2 class="t-title" id="delete-title">Excluir Pitaiya?</h2></div>
+        <p class="muted" style="margin: 0">
+          Os débitos são apagados e as integrações desconectadas para todo mundo. Não dá para
+          desfazer.
+        </p>
+        <div class="field">
+          <label class="field-label" for="confirm-id"
+            >Digite <code class="code-chip">pitaiya</code> para confirmar</label
+          >
+          <input class="input" id="confirm-id" autocomplete="off" />
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+          <button
+            type="submit"
+            class="btn btn-danger"
+            id="do-delete"
+            disabled
+            data-soon="Excluir a organização ainda não está pronto."
+          >
+            Excluir organização
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- create / accept: opened from the organization switcher -->
+    <div class="overlay" id="create" hidden>
+      <form
+        class="dialog dialog-form"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="create-title"
+        novalidate
+      >
+        <div class="dialog-head">
+          <h2 class="t-title" id="create-title">Criar organização</h2>
+          <button
+            type="button"
+            class="btn btn-ghost btn-compact btn-icon"
+            data-close
+            aria-label="Fechar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="field">
+          <label class="field-label" for="new-name">Nome</label>
+          <input class="input" id="new-name" placeholder="Nome da empresa ou do time" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="new-id">Identificador</label>
+          <input class="input mono-input" id="new-id" placeholder="minha-empresa" />
+          <span class="field-hint">Letras minúsculas, números e hífens. Não muda depois.</span>
+        </div>
+        <div class="alert alert-info">
+          <i data-lucide="info"></i>
+          <div>
+            A organização começa aguardando ativação. Você já pode convidar o time enquanto isso.
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-primary">Criar organização</button>
+        </div>
+      </form>
+    </div>
+    <div class="overlay" id="accept" hidden>
+      <form
+        class="dialog dialog-form"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="accept-title"
+        novalidate
+      >
+        <div class="dialog-head">
+          <h2 class="t-title" id="accept-title">Entrar com convite</h2>
+          <button
+            type="button"
+            class="btn btn-ghost btn-compact btn-icon"
+            data-close
+            aria-label="Fechar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="field">
+          <label class="field-label" for="code">Código do convite</label>
+          <div class="input-icon">
+            <i data-lucide="ticket"></i>
+            <input
+              class="input mono-input"
+              id="code"
+              placeholder="Cole o código que você recebeu"
+            />
+          </div>
+          <span class="field-hint"
+            >O convite vale para o e-mail da sua conta: ana@pitaiya.dev.</span
+          >
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-primary">Entrar na organização</button>
+        </div>
+      </form>
+    </div>
+
+    <label class="proto"
+      >Ver como
+      <select id="role">
+        <option value="owner">Dono</option>
+        <option value="member">Membro</option>
+      </select>
+    </label>
+
+    <script src="brands.js"></script>
+    <script src="shell.js"></script>
+    <script>
+      const members = [
+        ['AL', 'Ana Lima', 'ana@pitaiya.dev', 'owner', '3 nov 2026', true],
+        ['BS', 'Bruno Souza', 'bruno@pitaiya.dev', 'owner', '3 nov 2026'],
+        ['CM', 'Carla Mendes', 'carla@pitaiya.dev', 'member', '10 nov 2026'],
+        ['DR', 'Diego Rocha', 'diego@pitaiya.dev', 'member', '18 nov 2026'],
+        ['EF', 'Elisa Faria', 'elisa@agencia.com', 'member', '2 dez 2026']
+      ]
+      const roleBadge = (role) =>
+        role === 'owner'
+          ? '<span class="badge"><i data-lucide="crown" style="width:14px;height:14px"></i>Dono</span>'
+          : '<span class="badge">Membro</span>'
+      document.getElementById('members').innerHTML = members
+        .map(
+          ([initials, name, email, role, joined, you], i) => `
+          <tr>
+            <td class="col-person"><div class="person"><span class="avatar">${initials}</span><div><strong>${name}${you ? ' <span>(você)</span>' : ''}</strong><span>${email}</span></div></div></td>
+            <td class="col-role">${roleBadge(role)}</td>
+            <td class="col-joined">${joined}</td>
+            <td class="col-actions">${
+              you
+                ? ''
+                : `<button class="btn btn-ghost btn-compact btn-icon member-actions owner-only" data-row="${i}" aria-label="Ações: ${name}" aria-haspopup="menu" aria-expanded="false"><i data-lucide="ellipsis"></i></button>`
+            }</td>
+          </tr>`
+        )
+        .join('')
+
+      // member menu
+      const menu = document.getElementById('member-menu')
+      let menuButton = null
+      const closeMenu = () => {
+        menu.classList.remove('is-open')
+        menuButton?.setAttribute('aria-expanded', 'false')
+      }
+      document.querySelectorAll('.member-actions').forEach((b) =>
+        b.addEventListener('click', (e) => {
+          e.stopPropagation()
+          const same = menuButton === b && menu.classList.contains('is-open')
+          closeMenu()
+          if (same) return
+          menuButton = b
+          b.setAttribute('aria-expanded', 'true')
+          document.getElementById('remove-who').textContent = members[b.dataset.row][1]
+          menu.classList.add('is-open')
+          const r = b.getBoundingClientRect()
+          menu.style.top = `${r.bottom + 6}px`
+          menu.style.left = `${Math.max(8, r.right - menu.offsetWidth)}px`
+          menu.querySelector('.menu-item').focus()
+        })
+      )
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#member-menu')) closeMenu()
+        if (e.target.closest('#member-menu .menu-item')) closeMenu()
+      })
+      document.getElementById('do-remove').addEventListener('click', () => {
+        const row = menuButton.closest('tr')
+        closeDialogs()
+        row.remove()
+        toast(`${document.getElementById('remove-who').textContent} não faz mais parte de Pitaiya.`)
+      })
+      document.getElementById('do-leave').addEventListener('click', () => {
+        closeDialogs()
+        toast('No app de verdade, você sai e volta para a próxima organização.', 'neutral')
+      })
+
+      // invite
+      const invite = document.getElementById('invite')
+      const setInviteStep = (step) =>
+        invite
+          .querySelectorAll('[data-invite-step]')
+          .forEach((el) => el.classList.toggle('is-shown', el.dataset.inviteStep === step))
+      setInviteStep('form')
+      document.querySelector('[data-open="invite"]').addEventListener('click', () => {
+        setInviteStep('form')
+        document.getElementById('invite-email').value = ''
+        document.getElementById('invite-error').hidden = true
+      })
+      invite.querySelector('form').addEventListener('submit', (e) => {
+        e.preventDefault()
+        const email = document.getElementById('invite-email')
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)) {
+          document.getElementById('invite-error').hidden = false
+          email.setAttribute('aria-invalid', 'true')
+          email.animate(
+            [-6, 6, -4, 4, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+            { duration: 300 }
+          )
+          email.focus()
+          return
+        }
+        email.removeAttribute('aria-invalid')
+        document.getElementById('invited').textContent = email.value
+        setInviteStep('code')
+        document.getElementById('copy-code').focus()
+      })
+      document.getElementById('invite-email').addEventListener('input', (e) => {
+        document.getElementById('invite-error').hidden = true
+        e.target.removeAttribute('aria-invalid')
+      })
+      document.getElementById('copy-code').addEventListener('click', () => toast('Código copiado.'))
+      document
+        .getElementById('copy-id')
+        .addEventListener('click', () => toast('Identificador copiado.'))
+      document.getElementById('confirm-id').addEventListener('input', (e) => {
+        document.getElementById('do-delete').disabled = e.target.value !== 'pitaiya'
+      })
+      document
+        .getElementById('create')
+        .querySelector('form')
+        .addEventListener('submit', (e) => {
+          e.preventDefault()
+          closeDialogs()
+          toast('Organização criada. Ela aguarda ativação, e você já pode convidar o time.')
+        })
+      document
+        .getElementById('accept')
+        .querySelector('form')
+        .addEventListener('submit', (e) => {
+          e.preventDefault()
+          closeDialogs()
+          toast('Você entrou em Acme Labs.')
+        })
+
+      // owner vs member
+      const role = document.getElementById('role')
+      const applyRole = () => {
+        const owner = role.value === 'owner'
+        localStorage.setItem('proto-role', role.value)
+        document.querySelectorAll('.owner-only').forEach((el) => (el.hidden = !owner))
+        document.querySelectorAll('.member-only').forEach((el) => (el.hidden = owner))
+        document.getElementById('org-name').readOnly = !owner
+        document.getElementById('you-role').textContent = owner ? 'Dono' : 'Membro'
+      }
+      role.value = localStorage.getItem('proto-role') || 'owner'
+      role.addEventListener('change', applyRole)
+      applyRole()
+    </script>
+  </body>
+</html>

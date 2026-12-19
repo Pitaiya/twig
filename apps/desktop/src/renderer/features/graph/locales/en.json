@@ -1,0 +1,13 @@
+{
+  "title": "Service graph",
+  "services": "Services",
+  "search": "Search",
+  "byCriticality": "Only these criticalities",
+  "byRelation": "Only these relations",
+  "criticality": { "low": "low", "medium": "medium", "high": "high", "critical": "critical" },
+  "relation": { "depends_on": "depends on", "affects": "affects", "documents": "documents" },
+  "missing": "not open",
+  "nothing": "No service matches.",
+  "placing": "Arranging the graph…",
+  "layoutFailed": "Could not draw the graph."
+}

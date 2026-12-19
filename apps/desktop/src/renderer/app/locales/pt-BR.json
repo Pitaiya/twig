@@ -1,0 +1,25 @@
+{
+  "theme": "Alternar tema claro e escuro",
+  "sidebar": "Navegação",
+  "reading": "Lendo os repositórios…",
+  "readFailed": "Não foi possível ler os repositórios.",
+  "empty": {
+    "title": "Nenhum repositório aberto",
+    "hint": "Abra a pasta de um repositório com service.yaml para ver o grafo e a documentação."
+  },
+  "notFound": "Página não encontrada.",
+  "account": {
+    "title": "Entrar na conta",
+    "description": "A conta é opcional. Sem ela, o twig trabalha só com os repositórios desta máquina. Com ela, você também vê o grafo das suas organizações."
+  },
+  "remote": {
+    "loading": "Carregando o grafo da organização…",
+    "graphFailed": "Não foi possível carregar o grafo da organização. Confira a conexão ou escolha esta máquina.",
+    "documentFailed": "Não foi possível carregar o documento da organização.",
+    "readOnly": "Lido de {{repository}} no commit {{commit}}, só para leitura. Para editar, abra o repositório nesta máquina."
+  },
+  "navigation": {
+    "repositories": "Repositórios"
+  },
+  "openNavigation": "Abrir a navegação"
+}

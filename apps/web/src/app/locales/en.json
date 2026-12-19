@@ -1,0 +1,36 @@
+{
+  "navigation": {
+    "debts": "Technical debts",
+    "integrations": "Integrations",
+    "organization": "Organization"
+  },
+  "openNavigation": "Open navigation",
+  "demo": "Demonstration data: no API configured.",
+  "person": {
+    "label": "Your account",
+    "settings": "Settings",
+    "help": "Help and feedback"
+  },
+  "help": {
+    "title": "Help and feedback",
+    "description": "Tell us what worked, what got stuck and what was missing.",
+    "docs": "Documentation",
+    "docsAbout": "How to connect, import and handle debts",
+    "feedback": "Tell us what you think",
+    "feedbackPlaceholder": "What worked, what got stuck, what was missing",
+    "send": "Send"
+  },
+  "debts": { "title": "Technical debts" },
+  "integrations": { "title": "Integrations" },
+  "organization": { "title": "Organization" },
+  "notFound": {
+    "title": "This page does not exist",
+    "description": "The address may have changed or be incomplete.",
+    "action": "Back to the debts"
+  },
+  "crash": {
+    "title": "Something went wrong on our side",
+    "description": "Reloading the page usually fixes it. If it keeps happening, tell us in Help and feedback.",
+    "action": "Reload the page"
+  }
+}

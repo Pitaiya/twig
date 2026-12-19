@@ -1,0 +1,5 @@
+{
+  "extends": "@twig/config/tsconfig/react.json",
+  "include": ["src/renderer", "src/shared"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
+}

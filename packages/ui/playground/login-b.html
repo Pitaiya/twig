@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>twig — Entrar (B: Vitrine)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <style>
+      /* B — Vitrine: brand panel on the left, form on the right */
+      .split {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .showcase {
+        position: relative;
+        overflow: hidden;
+        border-right: var(--border-width) solid var(--color-border);
+        display: flex;
+        align-items: center;
+        padding: var(--space-16) var(--space-12);
+      }
+      .showcase > svg.bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .showcase-inner {
+        position: relative;
+        max-width: 440px;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-6);
+      }
+      .showcase-logo {
+        width: 160px;
+        height: auto;
+      }
+      .showcase h2 {
+        font: 900 40px/1.1 var(--font-sans);
+        letter-spacing: -0.01em;
+      }
+      .values {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+      }
+      .values li {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+      }
+      .values .lucide {
+        color: var(--color-primary-text);
+      }
+
+      .form-side {
+        display: grid;
+        place-items: center;
+        padding: var(--space-8) var(--space-6);
+      }
+      .login {
+        width: 380px;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-6);
+      }
+      .login-brand {
+        display: none;
+        align-items: center;
+        gap: var(--space-2);
+        font: 900 22px/1 var(--font-sans);
+      }
+      .login-brand img {
+        width: 36px;
+        height: auto;
+      }
+      .login-head {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1);
+      }
+      .form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+      }
+      .label-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .label-row .link {
+        font: 600 13px/1 var(--font-sans);
+      }
+      .btn-block {
+        width: 100%;
+      }
+      .form .btn-primary {
+        margin-top: var(--space-2);
+      }
+      .or {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        color: var(--color-text-muted);
+        font: 800 13px/1 var(--font-sans);
+        letter-spacing: 0.02em;
+      }
+      .or .divider {
+        flex: 1;
+      }
+      .oauth {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-3);
+      }
+      .brand-icon {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+        flex: none;
+      }
+      .signup {
+        font: 600 13px/1.45 var(--font-sans);
+        color: var(--color-text-muted);
+      }
+      .signup .link {
+        font-weight: 800;
+      }
+
+      @media (max-width: 899px) {
+        .split {
+          grid-template-columns: 1fr;
+        }
+        /* form only: the brand panel collapses into a faint backdrop behind the form */
+        .showcase {
+          position: fixed;
+          inset: 0;
+          border: 0;
+          padding: 0;
+          opacity: 0.6;
+        }
+        .showcase-inner {
+          display: none;
+        }
+        .form-side {
+          position: relative;
+        }
+        .login-brand {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="split">
+      <aside class="showcase" aria-label="Sobre o twig">
+        <svg class="bg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <!-- the three big leaves of the logo, each re-centered on its origin -->
+            <path
+              id="leaf-a"
+              transform="translate(-50 -21)"
+              d="M42.7165 5.32021C40.8371 14.8163 37.0992 29.5931 35.4669 36.1582C35.1002 37.6329 36.4436 38.6862 37.9003 38.0896L64.2252 27.3092C65.6403 26.7297 66.1016 24.9675 65.0873 24.0155L44.4677 4.66095C43.8988 4.12699 42.8765 4.51207 42.7165 5.32021Z"
+            />
+            <path
+              id="leaf-b"
+              transform="translate(-113 -48)"
+              d="M132.326 30.3713C120.5 32.8014 101.08 35.6815 93.2786 36.8846C91.7769 37.1162 91.3263 38.7655 92.4386 39.8793L117.852 65.3288C118.933 66.4108 120.736 66.1567 121.224 64.8537L133.606 31.731C133.879 31.0002 133.132 30.2055 132.326 30.3713Z"
+            />
+            <path
+              id="leaf-c"
+              transform="translate(-26 -57)"
+              d="M6.15025 47.1337C18.0433 45.0615 37.1686 40.6246 44.8679 38.8853C46.35 38.5505 47.3736 39.9199 46.7469 41.3638L32.4269 74.3558C31.8181 75.7585 30.0467 76.183 29.1161 75.1492L5.45717 48.8681C4.93517 48.2882 5.33884 47.2751 6.15025 47.1337Z"
+            />
+            <pattern id="leaves" width="220" height="220" patternUnits="userSpaceOnUse">
+              <use
+                href="#leaf-a"
+                fill="#5D8643"
+                fill-opacity="0.07"
+                transform="translate(40 44) rotate(-12)"
+              />
+              <use
+                href="#leaf-b"
+                fill="#81BB5E"
+                fill-opacity="0.045"
+                transform="translate(150 30) rotate(24) scale(.8)"
+              />
+              <use
+                href="#leaf-c"
+                fill="#92D16C"
+                fill-opacity="0.04"
+                transform="translate(110 120) rotate(-40) scale(.9)"
+              />
+              <use
+                href="#leaf-a"
+                fill="#81BB5E"
+                fill-opacity="0.045"
+                transform="translate(190 160) rotate(150) scale(.7)"
+              />
+              <use
+                href="#leaf-b"
+                fill="#5D8643"
+                fill-opacity="0.065"
+                transform="translate(36 180) rotate(-70) scale(.75)"
+              />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#leaves)" />
+        </svg>
+
+        <div class="showcase-inner">
+          <img class="showcase-logo" src="assets/pitaya.svg" alt="Pitaiya" />
+          <h2>Pague a dívida técnica antes que ela cobre juros.</h2>
+          <ul class="values t-body">
+            <li><i data-lucide="list-checks"></i>Registre cada dívida onde o código mora.</li>
+            <li><i data-lucide="file-text"></i>Guarde o contexto em Markdown, junto do time.</li>
+            <li><i data-lucide="waypoints"></i>Veja no grafo o que depende do quê.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="form-side">
+        <div class="login">
+          <div class="login-brand"><img src="assets/pitaya.svg" alt="" />twig</div>
+
+          <div class="login-head">
+            <h1 class="t-heading">Entrar no twig</h1>
+            <p class="t-body-sm muted">Use seu e-mail ou uma conta que você já tem.</p>
+          </div>
+
+          <!-- TODO: fake door -->
+          <form class="form" action="#" onsubmit="event.preventDefault()">
+            <div class="field">
+              <label class="field-label" for="email">E-mail</label>
+              <input
+                class="input"
+                id="email"
+                type="email"
+                autocomplete="email"
+                placeholder="voce@empresa.com"
+              />
+            </div>
+            <div class="field">
+              <div class="label-row">
+                <label class="field-label" for="password">Senha</label>
+                <!-- TODO: fake door -->
+                <a class="link" href="#">Esqueci a senha</a>
+              </div>
+              <input
+                class="input"
+                id="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Sua senha"
+              />
+            </div>
+            <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+          </form>
+
+          <div class="or"><span class="divider"></span>ou<span class="divider"></span></div>
+
+          <!-- TODO: fake door -->
+          <div class="oauth">
+            <button class="btn btn-secondary" type="button">
+              <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+                />
+              </svg>
+              GitHub
+            </button>
+            <button class="btn btn-secondary" type="button">
+              <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"
+                />
+              </svg>
+              Google
+            </button>
+          </div>
+
+          <!-- TODO: fake door -->
+          <p class="signup">Ainda não tem conta? <a class="link" href="#">Criar conta</a></p>
+        </div>
+      </main>
+    </div>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons({ attrs: { 'stroke-width': 2.25 } })
+    </script>
+  </body>
+</html>

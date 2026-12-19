@@ -1,0 +1,19 @@
+{
+  "source": "Grafo de",
+  "local": "Esta máquina",
+  "organizationsFailed": "Não foi possível carregar suas organizações.",
+  "repositories": "Repositórios da organização",
+  "noRepositories": "O servidor ainda não leu nenhum repositório desta organização.",
+  "builtAt": "Montado em {{date}}",
+  "problems_one": "{{count}} problema nos arquivos",
+  "problems_other": "{{count}} problemas nos arquivos",
+  "problem": {
+    "no-manifest": "não há service.yaml",
+    "invalid-yaml": "YAML inválido",
+    "invalid-field": "campo inválido",
+    "duplicate-service": "outro repositório usa este id de serviço",
+    "duplicate-document": "id de documento repetido",
+    "service-mismatch": "o serviço do documento não é o do service.yaml",
+    "unknown-interface": "interface não declarada no service.yaml"
+  }
+}

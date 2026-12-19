@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>twig — App (shell + Débitos técnicos)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body data-state="list">
+    <div class="app">
+      <div class="topbar">
+        <button
+          class="btn btn-ghost btn-icon"
+          id="open-drawer"
+          aria-label="Abrir navegação"
+          aria-controls="sidebar"
+        >
+          <i data-lucide="menu"></i>
+        </button>
+        <span class="t-title" data-org-name>Pitaiya</span>
+      </div>
+      <div class="scrim" id="scrim"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="Navegação">
+        <!-- organization switcher: replaces "Twig" and the select inside the pages -->
+        <button class="switcher" id="org-button" aria-haspopup="menu" aria-expanded="false">
+          <span class="org-mark"><img src="assets/pitaya.svg" alt="" /></span>
+          <span class="switcher-text">
+            <span class="switcher-title" data-org-name>Pitaiya</span>
+            <span class="switcher-sub" data-org-sub>Organização</span>
+          </span>
+          <i data-lucide="chevrons-up-down" class="chev"></i>
+        </button>
+        <div class="popover popover-top menu" id="org-menu" role="menu">
+          <div class="menu-label">Suas organizações</div>
+          <button class="menu-item" role="menuitemradio" aria-checked="true" data-org="Pitaiya">
+            Pitaiya<i data-lucide="check" class="menu-check"></i>
+          </button>
+          <button
+            class="menu-item"
+            role="menuitemradio"
+            aria-checked="false"
+            data-org="Acme Labs"
+            data-waiting
+          >
+            Acme Labs<span class="badge crit-medium"><span class="dot"></span>Aguardando</span>
+          </button>
+          <div class="menu-sep" role="separator"></div>
+          <a class="menu-item" role="menuitem" href="organization.html?dialog=create"
+            ><i data-lucide="plus"></i>Criar organização</a
+          >
+          <a class="menu-item" role="menuitem" href="organization.html?dialog=accept"
+            ><i data-lucide="ticket"></i>Entrar com convite</a
+          >
+        </div>
+
+        <nav class="nav" aria-label="Principal">
+          <a class="nav-item" aria-current="page" href="app.html" data-tip="Débitos técnicos"
+            ><i data-lucide="list-todo"></i><span class="nav-text">Débitos técnicos</span
+            ><span class="badge badge-count" data-state-view="list filtered">18</span></a
+          >
+          <a class="nav-item" href="integrations.html" data-tip="Integrações"
+            ><i data-lucide="plug"></i><span class="nav-text">Integrações</span></a
+          >
+          <a class="nav-item" href="organization.html" data-tip="Organização"
+            ><i data-lucide="building-2"></i><span class="nav-text">Organização</span></a
+          >
+        </nav>
+
+        <div style="margin-top: auto; display: flex; flex-direction: column; gap: 8px">
+          <!-- development builds only: the technical detail goes to the console -->
+          <div class="dev-chip" id="dev-chip" hidden title="Ambiente de desenvolvimento">
+            <i data-lucide="flask-conical"></i
+            ><span>Desenvolvimento: a API de débitos não está configurada.</span>
+          </div>
+          <button class="switcher" id="me-button" aria-haspopup="menu" aria-expanded="false">
+            <span class="avatar">AL</span>
+            <span class="switcher-text">
+              <span class="switcher-title">Ana Lima</span>
+              <span class="switcher-sub">ana@pitaiya.dev</span>
+            </span>
+            <i data-lucide="chevrons-up-down" class="chev"></i>
+          </button>
+        </div>
+        <div class="popover popover-bottom menu" id="me-menu" role="menu">
+          <a class="menu-item" role="menuitem" href="settings.html"
+            ><i data-lucide="settings"></i>Configurações</a
+          >
+          <a class="menu-item" role="menuitem" href="settings.html?dialog=help"
+            ><i data-lucide="life-buoy"></i>Ajuda e feedback</a
+          >
+          <div class="menu-sep" role="separator"></div>
+          <div class="menu-label">Idioma</div>
+          <button class="menu-item" role="menuitemradio" aria-checked="true">
+            <i data-lucide="languages"></i>Português<i data-lucide="check" class="menu-check"></i>
+          </button>
+          <button class="menu-item" role="menuitemradio" aria-checked="false">
+            <i data-lucide="languages"></i>English
+          </button>
+          <div class="menu-sep" role="separator"></div>
+          <button class="menu-item" role="menuitem"><i data-lucide="log-out"></i>Sair</button>
+        </div>
+      </aside>
+
+      <main class="content">
+        <div class="content-inner">
+          <header class="page-header">
+            <div>
+              <h1 class="t-heading">Débitos técnicos</h1>
+              <p class="subtitle muted" data-state-view="list">18 abertos · 2 vencidos</p>
+            </div>
+            <div class="header-actions" data-state-view="list loading empty filtered">
+              <button class="btn btn-secondary" data-open-import>
+                <i data-lucide="file-spreadsheet"></i>Importar<span class="hide-sm"
+                  >&nbsp;planilha</span
+                >
+              </button>
+              <button class="btn btn-primary" data-open="new-debt">
+                <i data-lucide="plus"></i>Novo débito
+              </button>
+            </div>
+          </header>
+
+          <div class="bulkbar" id="bulkbar" role="region" aria-label="Ações em massa" hidden>
+            <strong id="bulk-count">0 selecionados</strong>
+            <button class="btn btn-ghost btn-compact" data-open="kanban">
+              <i data-lucide="square-kanban"></i>Criar no kanban
+            </button>
+            <button class="btn btn-ghost btn-compact">
+              <i data-lucide="shield-check"></i>Aceitar risco
+            </button>
+            <button class="btn btn-ghost btn-compact">
+              <i data-lucide="circle-check"></i>Marcar como resolvido
+            </button>
+            <button class="btn btn-ghost btn-compact">
+              <i data-lucide="download"></i>Exportar
+            </button>
+            <button class="btn btn-ghost btn-compact danger">
+              <i data-lucide="trash-2"></i>Excluir
+            </button>
+            <button
+              class="btn btn-ghost btn-compact btn-icon"
+              id="bulk-clear"
+              aria-label="Limpar seleção"
+            >
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+
+          <div class="toolbar" id="toolbar" data-state-view="list loading filtered">
+            <div class="tabs" role="tablist" aria-label="Situação" data-tabs>
+              <button class="tab" role="tab" aria-selected="true">
+                Abertos <span class="badge badge-count">18</span>
+              </button>
+              <button class="tab" role="tab" aria-selected="false">
+                Aceitos <span class="badge badge-count">3</span>
+              </button>
+              <button class="tab" role="tab" aria-selected="false">
+                Resolvidos <span class="badge badge-count">12</span>
+              </button>
+              <button class="tab" role="tab" aria-selected="false">Todos</button>
+            </div>
+            <form class="filters" role="search" aria-label="Filtros dos débitos">
+              <span class="select"
+                ><select class="input" aria-label="Tipo">
+                  <option>Todo tipo</option>
+                  <option>Código</option>
+                  <option>Produto</option>
+                  <option>Avaliação</option></select
+                ><i data-lucide="chevron-down"></i
+              ></span>
+              <span class="select"
+                ><select class="input" aria-label="Severidade">
+                  <option>Toda severidade</option>
+                  <option>Crítica</option>
+                  <option>Alta</option>
+                  <option>Média</option>
+                  <option>Baixa</option></select
+                ><i data-lucide="chevron-down"></i
+              ></span>
+              <span class="select"
+                ><select class="input" aria-label="Origem">
+                  <option>Toda origem</option>
+                  <option>Scan</option>
+                  <option>Manual</option>
+                  <option>Planilha</option></select
+                ><i data-lucide="chevron-down"></i
+              ></span>
+              <div class="input-icon">
+                <i data-lucide="box"></i>
+                <input class="input" aria-label="Serviço" placeholder="Filtrar por serviço" />
+              </div>
+            </form>
+          </div>
+
+          <!-- with data -->
+          <div class="table-wrap" data-state-view="list">
+            <div class="table-scroll">
+              <table class="table table-main" aria-label="Débitos técnicos">
+                <thead>
+                  <tr>
+                    <th class="col-check">
+                      <input
+                        type="checkbox"
+                        class="checkbox"
+                        id="check-all"
+                        aria-label="Selecionar todos desta página"
+                      />
+                    </th>
+                    <th class="col-title">Débito</th>
+                    <th class="col-service">Serviço</th>
+                    <th class="col-sev" aria-sort="descending">
+                      <button class="sort" aria-pressed="true">
+                        Severidade<i data-lucide="arrow-down"></i>
+                      </button>
+                    </th>
+                    <th class="col-origin">Origem</th>
+                    <th class="col-due">
+                      <button class="sort" aria-pressed="false">
+                        Prazo<i data-lucide="arrow-up-down"></i>
+                      </button>
+                    </th>
+                    <th class="col-tasks">Tarefas</th>
+                    <th class="col-actions"><span class="sr-only">Ações</span></th>
+                  </tr>
+                </thead>
+                <tbody id="debts"></tbody>
+              </table>
+            </div>
+            <div class="table-foot">
+              <span>1–8 de 18 débitos</span>
+              <div class="pager">
+                <button
+                  class="btn btn-secondary btn-compact btn-icon"
+                  aria-label="Página anterior"
+                  disabled
+                >
+                  <i data-lucide="chevron-left"></i>
+                </button>
+                <span>Página 1 de 3</span>
+                <button class="btn btn-secondary btn-compact btn-icon" aria-label="Próxima página">
+                  <i data-lucide="chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- loading: the same table, header real, bars breathing -->
+          <div class="table-wrap" data-state-view="loading" aria-busy="true">
+            <span class="sr-only" role="status">Carregando débitos</span>
+            <div class="table-scroll">
+              <table class="table table-skeleton" aria-hidden="true">
+                <thead>
+                  <tr>
+                    <th class="col-check">
+                      <input type="checkbox" class="checkbox" disabled tabindex="-1" />
+                    </th>
+                    <th class="col-title">Débito</th>
+                    <th class="col-service">Serviço</th>
+                    <th class="col-sev">Severidade</th>
+                    <th class="col-origin">Origem</th>
+                    <th class="col-due">Prazo</th>
+                    <th class="col-tasks">Tarefas</th>
+                    <th class="col-actions"></th>
+                  </tr>
+                </thead>
+                <tbody id="skeleton-rows"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- nothing yet: humor is allowed here -->
+          <section class="empty state" data-state-view="empty">
+            <i data-lucide="sprout"></i>
+            <h2 class="t-heading">Nenhum débito por aqui</h2>
+            <p>
+              Quando o scan encontrar algo ou alguém registrar um débito, ele aparece aqui. Por
+              enquanto, seu código agradece.
+            </p>
+          </section>
+
+          <!-- nothing with these filters -->
+          <section class="empty state" data-state-view="filtered">
+            <i data-lucide="search-x"></i>
+            <h2 class="t-heading">Nenhum débito com esses filtros</h2>
+            <p>Tente outra severidade, origem ou serviço.</p>
+            <button class="btn btn-secondary">Limpar filtros</button>
+          </section>
+
+          <!-- no organization yet -->
+          <section class="empty state" data-state-view="no-org">
+            <i data-lucide="building-2"></i>
+            <h2 class="t-heading">Você ainda não faz parte de uma organização</h2>
+            <p>Os débitos ficam dentro de uma organização. Crie uma ou aceite um convite.</p>
+            <button class="btn btn-primary"><i data-lucide="plus"></i>Criar organização</button>
+          </section>
+
+          <!-- no internet: no error words about our systems; retries by itself -->
+          <section class="empty state" data-state-view="offline" role="status">
+            <i data-lucide="wifi-off"></i>
+            <h2 class="t-heading">Você está sem internet</h2>
+            <p>Quando a conexão voltar, a gente carrega seus débitos de novo.</p>
+            <span class="t-body-sm muted"><span class="spinner"></span>Esperando a conexão</span>
+          </section>
+
+          <!-- our side failed: say what, not why -->
+          <section class="empty state state-danger" data-state-view="server" role="alert">
+            <i data-lucide="cloud-alert"></i>
+            <h2 class="t-heading">Não conseguimos carregar seus débitos</h2>
+            <p>O problema é do nosso lado. Tente de novo em alguns instantes.</p>
+            <button class="btn btn-secondary"><i data-lucide="rotate-cw"></i>Tentar de novo</button>
+          </section>
+
+          <!-- session expired -->
+          <section class="empty state" data-state-view="session" role="alert">
+            <i data-lucide="key-round"></i>
+            <h2 class="t-heading">Sua sessão expirou</h2>
+            <p>Por segurança, entre de novo para continuar de onde parou.</p>
+            <button class="btn btn-primary">Entrar</button>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- one floating menu for the row actions -->
+    <div class="menu row-menu" id="row-menu" role="menu" aria-label="Ações do débito">
+      <button class="menu-item" role="menuitem"><i data-lucide="eye"></i>Ver detalhes</button>
+      <button class="menu-item" role="menuitem"><i data-lucide="pencil"></i>Editar</button>
+      <button class="menu-item" role="menuitem">
+        <i data-lucide="user-round"></i>Atribuir responsável
+      </button>
+      <div class="menu-sep" role="separator"></div>
+      <button class="menu-item" role="menuitem">
+        <i data-lucide="square-kanban"></i>Criar tarefa no kanban
+      </button>
+      <button class="menu-item" role="menuitem" data-open="link-task">
+        <i data-lucide="link"></i>Vincular tarefa existente
+      </button>
+      <div class="menu-sep" role="separator"></div>
+      <button class="menu-item" role="menuitem">
+        <i data-lucide="shield-check"></i>Aceitar risco
+      </button>
+      <button class="menu-item" role="menuitem">
+        <i data-lucide="circle-check"></i>Marcar como resolvido
+      </button>
+      <div class="menu-sep" role="separator"></div>
+      <button class="menu-item danger" role="menuitem"><i data-lucide="trash-2"></i>Excluir</button>
+    </div>
+
+    <!-- import from a spreadsheet -->
+    <div class="overlay" id="import" hidden>
+      <div class="dialog import" role="dialog" aria-modal="true" aria-labelledby="import-title">
+        <div class="dialog-head">
+          <div>
+            <h2 class="t-title" id="import-title">Importar débitos de uma planilha</h2>
+          </div>
+          <button class="btn btn-ghost btn-compact btn-icon" data-close-import aria-label="Fechar">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+
+        <!-- step 1: choose the file -->
+        <p class="t-body-sm muted" data-import-step="choose">
+          Uma linha por débito, com os nomes das colunas na primeira linha.
+        </p>
+        <label class="dropzone" id="dropzone" data-import-step="choose">
+          <i data-lucide="file-spreadsheet"></i>
+          <strong>Arraste a planilha para cá</strong>
+          <span class="t-body-sm muted">Arquivo .xlsx de até 5 MB e 1.000 linhas</span>
+          <span class="btn btn-secondary btn-compact">Escolher arquivo</span>
+          <input type="file" accept=".xlsx" class="sr-only" id="file" />
+        </label>
+        <div class="columns-hint" data-import-step="choose">
+          Colunas: <code class="req">Título</code><code class="req">Severidade</code
+          ><code>Tipo</code><code>Serviço</code><code>Arquivo</code><code>Prazo</code
+          ><code>Descrição</code>
+        </div>
+        <div class="field-hint" data-import-step="choose">
+          Sem Tipo, a linha vale como Código. Vários serviços vão separados por vírgula.
+        </div>
+        <div class="template-line" data-import-step="choose">
+          <span>Não tem a planilha nesse formato?</span>
+          <a class="link" href="#" onclick="return false"
+            ><i data-lucide="download"></i>Baixar modelo</a
+          >
+        </div>
+
+        <!-- step 2: review what was read -->
+        <div class="file-chip" data-import-step="review">
+          <i data-lucide="file-spreadsheet"></i>
+          <div>
+            <strong id="file-name">debitos-q4.xlsx</strong>
+            <span>24 linhas lidas</span>
+          </div>
+          <button class="btn btn-ghost btn-compact" id="swap-file">Trocar arquivo</button>
+        </div>
+        <div class="import-summary" data-import-step="review">
+          <div class="import-stat ok">
+            <i data-lucide="circle-check"></i>
+            <div><strong>21</strong><span>prontos para importar</span></div>
+          </div>
+          <div class="import-stat bad">
+            <i data-lucide="circle-alert"></i>
+            <div><strong>3</strong><span>com problema, ficam de fora</span></div>
+          </div>
+        </div>
+        <div data-import-step="review">
+          <p class="section-label">O que precisa de ajuste</p>
+          <ul class="problems">
+            <li>
+              <span class="line">Linha 7</span>
+              <span>A severidade “urgente” não existe. Use Crítica, Alta, Média ou Baixa.</span>
+            </li>
+            <li>
+              <span class="line">Linha 9</span>
+              <span
+                >Um débito de Código fica em um serviço só, e essa linha tem 3. Use Avaliação ou
+                separe em linhas.</span
+              >
+            </li>
+            <li>
+              <span class="line">Linha 15</span>
+              <span>Falta o título.</span>
+            </li>
+          </ul>
+        </div>
+        <div data-import-step="review">
+          <p class="section-label">Prévia</p>
+          <div class="preview">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Título</th>
+                  <th>Severidade</th>
+                  <th>Serviço</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Código</td>
+                  <td>Senha com hash MD5</td>
+                  <td>
+                    <span class="badge crit-critical"><span class="dot"></span>Crítica</span>
+                  </td>
+                  <td class="service">auth-service</td>
+                </tr>
+                <tr>
+                  <td>Código</td>
+                  <td>Retry sem backoff na fila</td>
+                  <td>
+                    <span class="badge crit-high"><span class="dot"></span>Alta</span>
+                  </td>
+                  <td class="service">billing-api</td>
+                </tr>
+                <tr>
+                  <td>Avaliação</td>
+                  <td>Logs sem correlação</td>
+                  <td>
+                    <span class="badge crit-medium"><span class="dot"></span>Média</span>
+                  </td>
+                  <td class="service">web, billing-api</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="dialog-actions" data-import-step="review">
+          <button class="btn btn-secondary" data-close-import>Cancelar</button>
+          <button class="btn btn-primary" id="do-import">Importar 21 débitos</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- service list behind "+N" -->
+    <div class="menu svc-pop" id="svc-pop" role="dialog" aria-label="Serviços do débito"></div>
+
+    <!-- new debt: the type comes first because it changes the fields -->
+    <div class="overlay" id="new-debt" hidden>
+      <form
+        class="dialog import dialog-form"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="new-title"
+        novalidate
+      >
+        <div class="dialog-head">
+          <h2 class="t-title" id="new-title">Novo débito</h2>
+          <button
+            type="button"
+            class="btn btn-ghost btn-compact btn-icon"
+            data-close
+            aria-label="Fechar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <fieldset class="choices">
+          <legend class="field-label">Tipo</legend>
+          <label class="choice">
+            <input type="radio" name="kind" value="code" checked />
+            <span class="kind"><i data-lucide="code-xml"></i></span>
+            <strong>Código</strong>
+            <span>Está no código de um serviço</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="kind" value="product" />
+            <span class="kind"><i data-lucide="package"></i></span>
+            <strong>Produto</strong>
+            <span>Atalho ou decisão de produto, fora do código</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="kind" value="assessment" />
+            <span class="kind"><i data-lucide="clipboard-check"></i></span>
+            <strong>Avaliação</strong>
+            <span>Saiu de uma revisão e cobre vários serviços</span>
+          </label>
+        </fieldset>
+        <div class="field">
+          <label class="field-label" for="nd-title">Título</label>
+          <input class="input" id="nd-title" placeholder="O que está errado, em poucas palavras" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="field-label" for="nd-sev">Severidade</label>
+            <span class="select"
+              ><select class="input" id="nd-sev">
+                <option>Crítica</option>
+                <option>Alta</option>
+                <option selected>Média</option>
+                <option>Baixa</option></select
+              ><i data-lucide="chevron-down"></i
+            ></span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="nd-due"
+              >Prazo <span class="opt">(opcional)</span></label
+            >
+            <input class="input" id="nd-due" type="date" />
+          </div>
+        </div>
+
+        <!-- code: one service, file optional -->
+        <div class="field-row" data-kind-field="code">
+          <div class="field">
+            <label class="field-label" for="nd-service">Serviço</label>
+            <span class="select"
+              ><select class="input" id="nd-service">
+                <option>billing-api</option>
+                <option>auth-service</option>
+                <option>web</option>
+                <option>reports</option></select
+              ><i data-lucide="chevron-down"></i
+            ></span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="nd-file"
+              >Arquivo <span class="opt">(opcional)</span></label
+            >
+            <input class="input mono-input" id="nd-file" placeholder="src/arquivo.ts:42" />
+          </div>
+        </div>
+
+        <!-- product: services optional; assessment: at least one -->
+        <div class="field" data-kind-field="product assessment">
+          <span class="field-label" id="nd-services-label"
+            >Serviços <span class="opt" data-kind-field="product">(opcional)</span></span
+          >
+          <div
+            class="chips"
+            id="nd-services"
+            role="group"
+            aria-labelledby="nd-services-label"
+            aria-describedby="nd-services-error"
+          >
+            <select aria-label="Adicionar serviço" id="nd-add-service">
+              <option value="">Adicionar serviço</option>
+              <option>billing-api</option>
+              <option>auth-service</option>
+              <option>web</option>
+              <option>reports</option>
+            </select>
+          </div>
+          <div class="bubble bubble-danger" id="nd-services-error" role="alert" hidden>
+            <i data-lucide="circle-alert"></i>
+            <span>Uma avaliação cobre pelo menos um serviço. Adicione os que ela revisou.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="nd-desc"
+            >Descrição <span class="opt">(opcional)</span></label
+          >
+          <textarea
+            class="textarea"
+            id="nd-desc"
+            placeholder="Contexto, impacto e o que resolveria"
+          ></textarea>
+          <span class="field-hint" data-kind-field="product assessment"
+            >O começo da descrição aparece na tabela, embaixo do título.</span
+          >
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-primary">Criar débito</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- bulk: create in the kanban -->
+    <div class="overlay" id="kanban" hidden>
+      <div
+        class="dialog import dialog-form"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="kanban-title"
+      >
+        <div class="dialog-head">
+          <h2 class="t-title" id="kanban-title">Criar no kanban</h2>
+          <button class="btn btn-ghost btn-compact btn-icon" data-close aria-label="Fechar">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <p class="t-body-sm muted">
+          <span data-bulk-n>3</span> débitos selecionados. O que for criado fica ligado a eles, e o
+          progresso aparece na coluna Tarefas.
+        </p>
+        <fieldset class="choices two">
+          <legend class="sr-only">Como criar</legend>
+          <label class="choice">
+            <input type="radio" name="kanban-mode" value="each" checked />
+            <span class="kind"><i data-lucide="copy"></i></span>
+            <strong>Um item por débito</strong>
+            <span><span data-bulk-n>3</span> tarefas, cada uma com seu débito</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="kanban-mode" value="story" />
+            <span class="kind"><i data-lucide="layers"></i></span>
+            <strong>Uma história com todos</strong>
+            <span>1 história ligada aos <span data-bulk-n>3</span> débitos</span>
+          </label>
+        </fieldset>
+        <div class="dialog-actions">
+          <button class="btn btn-secondary" data-close>Cancelar</button>
+          <button class="btn btn-primary" id="do-kanban">Criar 3 tarefas</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- link an existing task -->
+    <div class="overlay" id="link-task" hidden>
+      <form
+        class="dialog dialog-form"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="link-title"
+        novalidate
+      >
+        <div class="dialog-head">
+          <h2 class="t-title" id="link-title">Vincular tarefa existente</h2>
+          <button
+            type="button"
+            class="btn btn-ghost btn-compact btn-icon"
+            data-close
+            aria-label="Fechar"
+          >
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+        <div class="field">
+          <label class="field-label" for="link-url">Link da tarefa ou história</label>
+          <div class="input-icon">
+            <i data-lucide="link"></i>
+            <input class="input" id="link-url" placeholder="Cole o link do kanban" />
+          </div>
+          <span class="field-hint"
+            >Se for uma história, as subtarefas dela entram na conta sozinhas.</span
+          >
+        </div>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+          <button type="submit" class="btn btn-primary">Vincular</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="toast-region" id="toasts" aria-live="polite"></div>
+
+    <label class="proto"
+      >Estado
+      <select id="state">
+        <option value="list">Com débitos</option>
+        <option value="loading">Carregando</option>
+        <option value="empty">Vazio</option>
+        <option value="filtered">Vazio com filtros</option>
+        <option value="no-org">Sem organização</option>
+        <option value="offline">Sem internet</option>
+        <option value="server">Falha do nosso lado</option>
+        <option value="session">Sessão expirada</option>
+        <option value="dev">Dev: API não configurada</option>
+        <option value="import">Importar: escolher arquivo</option>
+        <option value="import-review">Importar: revisar</option>
+        <option value="selected">Linhas selecionadas</option>
+        <option value="new-code">Novo débito: Código</option>
+        <option value="new-assessment">Novo débito: Avaliação</option>
+        <option value="kanban">Criar no kanban (em massa)</option>
+      </select>
+    </label>
+
+    <script>
+      const GITHUB =
+        '<svg class="mark-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>'
+      const JIRA =
+        '<svg class="mark-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg>'
+      // repositories come from the GitHub integration; "reports" has none connected
+      const repos = {
+        'billing-api': 'pitaiya/billing-api',
+        'auth-service': 'pitaiya/auth-service',
+        web: 'pitaiya/web'
+      }
+      const kinds = {
+        code: ['code-xml', 'Código'],
+        product: ['package', 'Produto'],
+        assessment: ['clipboard-check', 'Avaliação']
+      }
+      const sevs = { critical: 'Crítica', high: 'Alta', medium: 'Média', low: 'Baixa' }
+      const originIcon = {
+        Scan: 'scan-search',
+        Manual: 'pencil-line',
+        Planilha: 'file-spreadsheet'
+      }
+      const debts = [
+        {
+          kind: 'code',
+          sev: 'critical',
+          title: 'SQL montado com concatenação de string',
+          services: ['billing-api'],
+          origin: 'Scan',
+          path: 'src/repositories/user.ts:42',
+          due: '28 nov',
+          overdue: true,
+          tasks: [1, 3]
+        },
+        {
+          kind: 'assessment',
+          sev: 'critical',
+          title: 'Revisão de segurança: segredos fora do cofre',
+          services: ['auth-service', 'billing-api', 'web', 'reports'],
+          origin: 'Manual',
+          desc: 'Quatro serviços leem segredos de variáveis de ambiente sem rotação.',
+          due: '15 dez',
+          tasks: [2, 7]
+        },
+        {
+          kind: 'code',
+          sev: 'high',
+          title: 'Timeout fixo no cliente HTTP',
+          services: ['billing-api'],
+          origin: 'Manual',
+          path: 'src/lib/http/client.ts:118',
+          due: '3 dez',
+          overdue: true,
+          tasks: [4, 4]
+        },
+        {
+          kind: 'product',
+          sev: 'high',
+          title: 'Exportação de faturas só em CSV',
+          services: ['billing-api'],
+          origin: 'Planilha',
+          desc: 'Clientes pedem PDF; hoje o suporte monta o arquivo na mão.',
+          due: '12 dez',
+          tasks: null
+        },
+        {
+          kind: 'code',
+          sev: 'medium',
+          title: 'Trocar o moment.js por Intl',
+          services: ['web'],
+          origin: 'Manual',
+          path: 'package.json',
+          due: '20 dez',
+          tasks: null
+        },
+        {
+          kind: 'product',
+          sev: 'medium',
+          title: 'Onboarding sem convite para o time',
+          services: [],
+          origin: 'Manual',
+          desc: 'A pessoa cria a organização e não tem como chamar o resto do time.',
+          tasks: [0, 2]
+        },
+        {
+          kind: 'assessment',
+          sev: 'low',
+          title: 'Revisão de arquitetura: filas sem dono',
+          services: ['billing-api', 'reports'],
+          origin: 'Planilha',
+          desc: 'Duas filas não têm time responsável nem alerta de atraso.',
+          tasks: null
+        },
+        {
+          kind: 'code',
+          sev: 'low',
+          title: 'Testes lentos no módulo de relatórios',
+          services: ['reports'],
+          origin: 'Manual',
+          path: 'test/reports/',
+          tasks: null
+        }
+      ]
+      const repoLink = (service) =>
+        repos[service]
+          ? `<a class="repo" href="https://github.com/${repos[service]}" target="_blank" rel="noopener" aria-label="Repositório ${repos[service]} no GitHub">${GITHUB}${repos[service]}</a>`
+          : ''
+      const serviceCell = (services, i) => {
+        if (!services.length) return '<span class="svc-none">Sem serviço</span>'
+        const [first, ...rest] = services
+        return `<span class="svc"><span class="service">${first}</span>${
+          rest.length
+            ? `<button class="svc-more" data-row="${i}" aria-expanded="false" aria-label="Ver os ${services.length} serviços">+${rest.length}</button>`
+            : ''
+        }</span>${repoLink(first)}`
+      }
+      const secondLine = (d) => {
+        if (d.kind === 'code' && d.path) {
+          const repo = repos[d.services[0]]
+          const [file, line] = d.path.split(':')
+          return repo
+            ? `<a class="debt-path" href="https://github.com/${repo}/blob/main/${file}${line ? `#L${line}` : ''}" target="_blank" rel="noopener">${d.path}</a>`
+            : `<span class="debt-path">${d.path}</span>`
+        }
+        return d.desc ? `<span class="debt-desc">${d.desc}</span>` : ''
+      }
+      const tasksCell = (t) => {
+        if (!t) return '<span class="due-none">Sem tarefa</span>'
+        const [done, total] = t
+        if (done === total)
+          return `<span class="tasks done" aria-label="Todas as ${total} tarefas concluídas"><i data-lucide="circle-check"></i>${done}/${total}</span><button class="btn btn-ghost btn-compact resolve">Resolver</button>`
+        return `<a class="tasks" href="#" onclick="return false" aria-label="${done} de ${total} tarefas concluídas no kanban">${JIRA}<span class="tasks-bar"><span style="width:${(done / total) * 100}%"></span></span>${done}/${total}</a>`
+      }
+      document.getElementById('debts').innerHTML = debts
+        .map(
+          (d, i) => `
+        <tr>
+          <td class="col-check"><input type="checkbox" class="checkbox row-check" aria-label="Selecionar: ${d.title}" /></td>
+          <td class="col-title">
+            <div class="debt-cell">
+              <span class="kind" data-tip="${kinds[d.kind][1]}"><i data-lucide="${kinds[d.kind][0]}"></i><span class="sr-only">${kinds[d.kind][1]}:</span></span>
+              <div class="debt-text">
+                <a class="debt-title" href="#" onclick="return false">${d.title}</a>
+                ${secondLine(d)}
+              </div>
+            </div>
+          </td>
+          <td class="col-service">${serviceCell(d.services, i)}</td>
+          <td class="col-sev"><span class="badge crit-${d.sev}"><span class="dot"></span>${sevs[d.sev]}</span></td>
+          <td class="col-origin"><span class="origin"><i data-lucide="${originIcon[d.origin]}"></i>${d.origin}</span></td>
+          <td class="col-due">${
+            d.due
+              ? d.overdue
+                ? `<span class="overdue">${d.due} <small>Vencido</small></span>`
+                : d.due
+              : '<span class="due-none">Sem prazo</span>'
+          }</td>
+          <td class="col-tasks">${tasksCell(d.tasks)}</td>
+          <td class="col-actions">
+            <button class="btn btn-ghost btn-compact btn-icon row-actions" aria-label="Ações: ${d.title}" aria-haspopup="menu" aria-expanded="false">
+              <i data-lucide="ellipsis"></i>
+            </button>
+          </td>
+        </tr>`
+        )
+        .join('')
+
+      // skeleton: same columns, varied widths so it reads as text
+      const widths = [
+        [62, 34, 70],
+        [48, 28, 56],
+        [70, 40, 64],
+        [54, 30, 72],
+        [40, 24, 60]
+      ]
+      document.getElementById('skeleton-rows').innerHTML = widths
+        .map(
+          ([title, path, service]) => `
+        <tr>
+          <td class="col-check"><span class="skeleton" style="width:20px;height:20px"></span></td>
+          <td class="col-title"><div class="debt-cell"><span class="skeleton" style="width:32px;height:32px;flex:none"></span><div class="debt-text" style="flex:1"><span class="skeleton" style="width:${title}%"></span><span class="skeleton" style="width:${path}%"></span></div></div></td>
+          <td class="col-service"><span class="skeleton" style="width:${service}px"></span><span class="skeleton" style="width:${service + 30}px"></span></td>
+          <td class="col-sev"><span class="skeleton pill" style="width:76px"></span></td>
+          <td class="col-origin"><span class="skeleton" style="width:56px"></span></td>
+          <td class="col-due"><span class="skeleton" style="width:48px"></span></td>
+          <td class="col-tasks"><span class="skeleton" style="width:80px"></span></td>
+          <td class="col-actions"></td>
+        </tr>`
+        )
+        .join('')
+      lucide.createIcons({ attrs: { 'stroke-width': 2.25 } })
+
+      // tabs
+      document.querySelectorAll('[data-tabs]').forEach((list) =>
+        list.addEventListener('click', (e) => {
+          const tab = e.target.closest('.tab')
+          if (!tab) return
+          list.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', t === tab))
+        })
+      )
+
+      // menus: one open at a time, Escape and outside click close
+      const menus = [
+        [document.getElementById('org-button'), document.getElementById('org-menu')],
+        [document.getElementById('me-button'), document.getElementById('me-menu')]
+      ]
+      const closeMenus = () =>
+        menus.forEach(([button, menu]) => {
+          button.setAttribute('aria-expanded', 'false')
+          menu.classList.remove('is-open')
+        })
+      menus.forEach(([button, menu]) =>
+        button.addEventListener('click', (e) => {
+          e.stopPropagation()
+          const open = !menu.classList.contains('is-open')
+          closeMenus()
+          if (!open) return
+          button.setAttribute('aria-expanded', 'true')
+          menu.classList.add('is-open')
+          menu.querySelector('.menu-item')?.focus()
+        })
+      )
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.popover')) closeMenus()
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeMenus()
+          document.body.classList.remove('drawer-open')
+        }
+      })
+      document.querySelectorAll('[data-org]').forEach((item) =>
+        item.addEventListener('click', () => {
+          document.querySelectorAll('[data-org]').forEach((i) => {
+            i.setAttribute('aria-checked', i === item)
+            i.querySelector('.menu-check')?.remove()
+          })
+          item.insertAdjacentHTML('beforeend', '<i data-lucide="check" class="menu-check"></i>')
+          lucide.createIcons({ attrs: { 'stroke-width': 2.25 } })
+          document
+            .querySelectorAll('[data-org-name]')
+            .forEach((n) => (n.textContent = item.dataset.org))
+          const sub = document.querySelector('[data-org-sub]')
+          sub.textContent = 'waiting' in item.dataset ? 'Aguardando ativação' : 'Organização'
+          sub.classList.toggle('waiting', 'waiting' in item.dataset)
+          closeMenus()
+        })
+      )
+
+      // drawer (narrow screens)
+      document.getElementById('open-drawer').addEventListener('click', () => {
+        document.body.classList.add('drawer-open')
+        document.querySelector('.nav-item')?.focus()
+      })
+      document
+        .getElementById('scrim')
+        .addEventListener('click', () => document.body.classList.remove('drawer-open'))
+
+      // selection: the bulk bar takes the toolbar's place
+      const checkAll = document.getElementById('check-all')
+      const rowChecks = [...document.querySelectorAll('.row-check')]
+      const syncSelection = () => {
+        const n = rowChecks.filter((c) => c.checked).length
+        rowChecks.forEach((c) => c.closest('tr').classList.toggle('is-selected', c.checked))
+        checkAll.checked = n === rowChecks.length
+        checkAll.indeterminate = n > 0 && n < rowChecks.length
+        document.getElementById('bulk-count').textContent =
+          n === 1 ? '1 selecionado' : `${n} selecionados`
+        document.getElementById('bulkbar').hidden = n === 0
+        document.getElementById('toolbar').hidden = n > 0
+      }
+      const selectRows = (n) => {
+        rowChecks.forEach((c, i) => (c.checked = i < n))
+        syncSelection()
+      }
+      rowChecks.forEach((c) => c.addEventListener('change', syncSelection))
+      checkAll.addEventListener('change', () => selectRows(checkAll.checked ? rowChecks.length : 0))
+      document.getElementById('bulk-clear').addEventListener('click', () => selectRows(0))
+
+      // row actions: one floating menu next to the clicked button
+      const rowMenu = document.getElementById('row-menu')
+      let rowMenuButton = null
+      const closeRowMenu = () => {
+        rowMenu.classList.remove('is-open')
+        rowMenuButton?.setAttribute('aria-expanded', 'false')
+        rowMenuButton = null
+      }
+      document.querySelectorAll('.row-actions').forEach((button) =>
+        button.addEventListener('click', (e) => {
+          e.stopPropagation()
+          const same = rowMenuButton === button
+          closeRowMenu()
+          closeMenus()
+          if (same) return
+          rowMenuButton = button
+          button.setAttribute('aria-expanded', 'true')
+          rowMenu.classList.add('is-open')
+          const r = button.getBoundingClientRect()
+          const h = rowMenu.offsetHeight
+          const below = r.bottom + 6 + h < innerHeight
+          rowMenu.style.top = `${below ? r.bottom + 6 : r.top - 6 - h}px`
+          rowMenu.style.left = `${Math.max(8, r.right - rowMenu.offsetWidth)}px`
+          rowMenu.querySelector('.menu-item').focus()
+        })
+      )
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#row-menu')) closeRowMenu()
+      })
+      rowMenu.addEventListener('click', (e) => {
+        if (e.target.closest('.menu-item')) closeRowMenu()
+      })
+      addEventListener('scroll', closeRowMenu, true)
+      addEventListener('resize', closeRowMenu)
+
+      // import dialog
+      const importEl = document.getElementById('import')
+      let importOpener = null
+      const setImportStep = (step) =>
+        importEl
+          .querySelectorAll('[data-import-step]')
+          .forEach((el) => el.classList.toggle('is-shown', el.dataset.importStep === step))
+      const openImport = (step = 'choose') => {
+        importOpener = document.activeElement
+        setImportStep(step)
+        importEl.hidden = false
+        importEl.querySelector(step === 'choose' ? '.dropzone' : '#do-import').focus()
+      }
+      const closeImport = () => {
+        importEl.hidden = true
+        importOpener?.focus?.()
+      }
+      document
+        .querySelectorAll('[data-open-import]')
+        .forEach((b) => b.addEventListener('click', () => openImport()))
+      importEl
+        .querySelectorAll('[data-close-import]')
+        .forEach((b) => b.addEventListener('click', closeImport))
+      importEl.addEventListener('click', (e) => {
+        if (e.target === importEl) closeImport()
+      })
+      const dropzone = document.getElementById('dropzone')
+      dropzone.tabIndex = 0
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          document.getElementById('file').click()
+        }
+      })
+      const fileRead = (name) => {
+        document.getElementById('file-name').textContent = name || 'debitos-q4.xlsx'
+        setImportStep('review')
+        document.getElementById('do-import').focus()
+      }
+      document
+        .getElementById('file')
+        .addEventListener('change', (e) => fileRead(e.target.files[0]?.name))
+      ;['dragenter', 'dragover'].forEach((t) =>
+        dropzone.addEventListener(t, (e) => {
+          e.preventDefault()
+          dropzone.classList.add('is-over')
+        })
+      )
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('is-over'))
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault()
+        dropzone.classList.remove('is-over')
+        fileRead(e.dataTransfer.files[0]?.name)
+      })
+      document.getElementById('swap-file').addEventListener('click', () => {
+        document.getElementById('file').value = ''
+        setImportStep('choose')
+        dropzone.focus()
+      })
+      const toast = (text) => {
+        const region = document.getElementById('toasts')
+        region.innerHTML = `<div class="toast toast-success"><i data-lucide="circle-check"></i><span class="toast-body">${text}</span></div>`
+        lucide.createIcons({ attrs: { 'stroke-width': 2.25 } })
+        setTimeout(() => (region.innerHTML = ''), 4000)
+      }
+      document.getElementById('do-import').addEventListener('click', (e) => {
+        const button = e.currentTarget
+        button.classList.add('is-loading')
+        button.innerHTML = '<span class="spinner"></span>Importando…'
+        setTimeout(() => {
+          button.classList.remove('is-loading')
+          button.textContent = 'Importar 21 débitos'
+          closeImport()
+          toast('21 débitos importados. Eles aparecem com origem Planilha.')
+        }, 1200)
+      })
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return
+        closeRowMenu()
+        if (!importEl.hidden) closeImport()
+      })
+
+      // "+N": the full list of services, each with its repository
+      const svcPop = document.getElementById('svc-pop')
+      let svcButton = null
+      const closeSvc = () => {
+        svcPop.classList.remove('is-open')
+        svcButton?.setAttribute('aria-expanded', 'false')
+        svcButton = null
+      }
+      document.querySelectorAll('.svc-more').forEach((button) =>
+        button.addEventListener('click', (e) => {
+          e.stopPropagation()
+          const same = svcButton === button
+          closeSvc()
+          if (same) return
+          svcButton = button
+          button.setAttribute('aria-expanded', 'true')
+          svcPop.innerHTML = debts[button.dataset.row].services
+            .map(
+              (sv) =>
+                `<div class="svc-item"><span class="service">${sv}</span>${repoLink(sv) || '<span class="field-hint">Sem repositório ligado</span>'}</div>`
+            )
+            .join('')
+          svcPop.classList.add('is-open')
+          const r = button.getBoundingClientRect()
+          svcPop.style.top = `${r.bottom + 6}px`
+          svcPop.style.left = `${Math.min(r.left, innerWidth - svcPop.offsetWidth - 8)}px`
+          svcPop.querySelector('a')?.focus()
+        })
+      )
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#svc-pop')) closeSvc()
+      })
+      addEventListener('scroll', closeSvc, true)
+
+      // resolve when every linked task is done: pop, then the row leaves
+      document.querySelectorAll('.resolve').forEach((button) =>
+        button.addEventListener('click', () => {
+          const row = button.closest('tr')
+          row.classList.add('is-resolving')
+          setTimeout(() => row.classList.add('is-gone'), 320)
+          setTimeout(() => {
+            row.remove()
+            toast('Débito resolvido. Ele está na aba Resolvidos.')
+          }, 520)
+        })
+      )
+
+      // generic dialogs: [data-open="id"] opens, [data-close] closes
+      let dialogOpener = null
+      const openDialog = (id) => {
+        dialogOpener = document.activeElement
+        const el = document.getElementById(id)
+        el.hidden = false
+        el.querySelector('input:checked, input, button.btn-primary')?.focus()
+      }
+      const closeDialogs = () => {
+        const open = [...document.querySelectorAll('.overlay[data-dialog]')].some(
+          (el) => !el.hidden
+        )
+        document.querySelectorAll('.overlay[data-dialog]').forEach((el) => (el.hidden = true))
+        if (open) dialogOpener?.focus?.()
+      }
+      ;['new-debt', 'kanban', 'link-task'].forEach((id) => {
+        const el = document.getElementById(id)
+        el.dataset.dialog = ''
+        el.addEventListener('click', (e) => {
+          if (e.target === el || e.target.closest('[data-close]')) closeDialogs()
+        })
+      })
+      document.querySelectorAll('[data-open]').forEach((b) =>
+        b.addEventListener('click', () => {
+          closeRowMenu()
+          openDialog(b.dataset.open)
+        })
+      )
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDialogs()
+          closeSvc()
+        }
+      })
+
+      // new debt: the type decides the service fields
+      const newDebt = document.getElementById('new-debt')
+      const chips = document.getElementById('nd-services')
+      const addService = document.getElementById('nd-add-service')
+      const servicesError = document.getElementById('nd-services-error')
+      const setKind = (kind) => {
+        newDebt.querySelector(`input[value="${kind}"]`).checked = true
+        newDebt
+          .querySelectorAll('[data-kind-field]')
+          .forEach((el) =>
+            el.classList.toggle('is-shown', el.dataset.kindField.split(' ').includes(kind))
+          )
+        servicesError.hidden = true
+        chips.removeAttribute('aria-invalid')
+      }
+      newDebt
+        .querySelectorAll('input[name="kind"]')
+        .forEach((r) => r.addEventListener('change', () => setKind(r.value)))
+      const chosen = () => [...chips.querySelectorAll('.chip')].map((c) => c.dataset.value)
+      const renderChoices = () =>
+        [...addService.options].forEach(
+          (o) => (o.hidden = Boolean(o.value) && chosen().includes(o.value))
+        )
+      addService.addEventListener('change', () => {
+        if (!addService.value) return
+        addService.insertAdjacentHTML(
+          'beforebegin',
+          `<span class="chip" data-value="${addService.value}">${addService.value}<button type="button" aria-label="Remover ${addService.value}"><i data-lucide="x"></i></button></span>`
+        )
+        lucide.createIcons({ attrs: { 'stroke-width': 2.25 } })
+        addService.value = ''
+        renderChoices()
+        servicesError.hidden = true
+        chips.removeAttribute('aria-invalid')
+      })
+      chips.addEventListener('click', (e) => {
+        const remove = e.target.closest('.chip button')
+        if (!remove) return
+        remove.closest('.chip').remove()
+        renderChoices()
+        addService.focus()
+      })
+      newDebt.querySelector('form').addEventListener('submit', (e) => {
+        e.preventDefault()
+        const kind = newDebt.querySelector('input[name="kind"]:checked').value
+        if (kind === 'assessment' && chosen().length === 0) {
+          servicesError.hidden = false
+          chips.setAttribute('aria-invalid', 'true')
+          chips.animate(
+            [-6, 6, -4, 4, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+            { duration: 300, easing: 'ease-in-out' }
+          )
+          addService.focus()
+          return
+        }
+        closeDialogs()
+        toast('Débito criado.')
+      })
+      setKind('code')
+
+      // bulk kanban: the button says what will happen
+      const doKanban = document.getElementById('do-kanban')
+      const storyMode = () =>
+        document.querySelector('input[name="kanban-mode"]:checked').value === 'story'
+      const syncKanban = () => {
+        const n = rowChecks.filter((c) => c.checked).length
+        document.querySelectorAll('[data-bulk-n]').forEach((el) => (el.textContent = n))
+        doKanban.textContent = storyMode() ? 'Criar 1 história' : `Criar ${n} tarefas`
+      }
+      document
+        .querySelectorAll('input[name="kanban-mode"]')
+        .forEach((r) => r.addEventListener('change', syncKanban))
+      document.querySelector('[data-open="kanban"]').addEventListener('click', syncKanban)
+      doKanban.addEventListener('click', () => {
+        const n = rowChecks.filter((c) => c.checked).length
+        closeDialogs()
+        toast(
+          storyMode()
+            ? `História criada no kanban, ligada aos ${n} débitos.`
+            : `${n} tarefas criadas no kanban, uma por débito.`
+        )
+        selectRows(0)
+      })
+      document
+        .getElementById('link-task')
+        .querySelector('form')
+        .addEventListener('submit', (e) => {
+          e.preventDefault()
+          closeDialogs()
+          toast('Tarefa vinculada. O progresso aparece na coluna Tarefas.')
+        })
+
+      // prototype state switcher (?state=...)
+      const select = document.getElementById('state')
+      const setState = (value) => {
+        // "dev" shows the server failure to the person plus the dev-only chip
+        // import and selection states sit on top of the list
+        const shown =
+          value === 'dev'
+            ? 'server'
+            : [
+                  'import',
+                  'import-review',
+                  'selected',
+                  'new-code',
+                  'new-assessment',
+                  'kanban'
+                ].includes(value)
+              ? 'list'
+              : value
+        importEl.hidden = true
+        document.querySelectorAll('.overlay[data-dialog]').forEach((el) => (el.hidden = true))
+        selectRows(['selected', 'kanban'].includes(value) ? 3 : 0)
+        if (value === 'new-code') {
+          setKind('code')
+          openDialog('new-debt')
+        }
+        if (value === 'new-assessment') {
+          setKind('assessment')
+          openDialog('new-debt')
+        }
+        if (value === 'kanban') {
+          syncKanban()
+          openDialog('kanban')
+        }
+        if (value === 'import') openImport('choose')
+        if (value === 'import-review') openImport('review')
+        document.body.dataset.state = shown
+        document
+          .querySelectorAll('[data-state-view]')
+          .forEach((el) =>
+            el.classList.toggle('is-shown', el.dataset.stateView.split(' ').includes(shown))
+          )
+        document.getElementById('dev-chip').hidden = value !== 'dev'
+        const noOrg = value === 'no-org'
+        document.querySelector('[data-org-sub]').textContent = noOrg
+          ? 'Nenhuma ainda'
+          : 'Organização'
+        document
+          .querySelectorAll('[data-org-name]')
+          .forEach((n) => (n.textContent = noOrg ? 'Sem organização' : 'Pitaiya'))
+        select.value = value
+        history.replaceState(null, '', `?state=${value}`)
+      }
+      select.addEventListener('change', () => setState(select.value))
+      setState(new URLSearchParams(location.search).get('state') || 'list')
+    </script>
+  </body>
+</html>

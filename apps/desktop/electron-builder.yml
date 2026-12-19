@@ -1,0 +1,37 @@
+appId: dev.pitaiya.twig
+productName: Twig
+directories:
+  buildResources: build
+  output: release
+# Everything is bundled by Vite, so only the built files are packaged.
+files:
+  - out/**
+  - package.json
+asarUnpack:
+  - resources/**
+extraMetadata:
+  name: twig
+win:
+  executableName: twig
+  target:
+    - nsis
+nsis:
+  artifactName: twig-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+linux:
+  executableName: twig
+  target:
+    - AppImage
+    - deb
+  maintainer: Pitaiya
+  category: Development
+appImage:
+  artifactName: twig-${version}.${ext}
+deb:
+  artifactName: twig-${version}.${ext}
+npmRebuild: false
+publish:
+  provider: github
+  owner: Pitaiya
+  repo: twig

@@ -1,0 +1,121 @@
+@import '@milkdown/kit/prose/view/style/prosemirror.css';
+@import '@milkdown/kit/prose/gapcursor/style/gapcursor.css';
+
+/* Typography of a document. Everything comes from the theme. */
+.markdown .ProseMirror {
+  outline: none;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.markdown .ProseMirror > * + * {
+  margin-top: 0.75rem;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.markdown h1 {
+  font-size: 1.6rem;
+}
+
+.markdown h2 {
+  font-size: 1.3rem;
+}
+
+.markdown h3 {
+  font-size: 1.1rem;
+}
+
+.markdown ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.markdown ol {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+
+.markdown li[data-item-type='task'] {
+  list-style: none;
+}
+
+.markdown li[data-item-type='task']::before {
+  content: '☐';
+  float: left;
+  margin-left: -1.25rem;
+}
+
+.markdown li[data-item-type='task'][data-checked='true']::before {
+  content: '☑';
+}
+
+.markdown a {
+  text-decoration: underline;
+}
+
+.markdown blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 0.75rem;
+  color: var(--muted-foreground);
+}
+
+.markdown code {
+  font-family: var(--typeface-mono);
+  font-size: 0.9em;
+  background: var(--muted);
+  border-radius: var(--corner);
+  padding: 0 0.25em;
+}
+
+.markdown pre {
+  background: var(--muted);
+  border: var(--stroke) solid var(--border);
+  border-radius: var(--corner);
+  padding: 0.75rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.markdown pre code {
+  background: none;
+  padding: 0;
+}
+
+/* Text kept as source, and the part that belongs to Pitaiya. */
+.markdown pre[data-language='pitaiya-raw'] {
+  border-style: dashed;
+}
+
+.markdown pre[data-language='pitaiya-managed'] {
+  border-left: 4px solid var(--ring);
+  opacity: 0.75;
+}
+
+.markdown table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.markdown th,
+.markdown td {
+  border: var(--stroke) solid var(--border);
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown th {
+  background: var(--muted);
+  font-weight: 600;
+}
+
+.markdown hr {
+  border-top: var(--stroke) solid var(--border);
+}

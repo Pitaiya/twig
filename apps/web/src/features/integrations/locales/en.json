@@ -1,0 +1,123 @@
+{
+  "title": "Integrations",
+  "subtitle": "Connect your team's tools. Whatever you connect applies to the whole {{organization}} organization.",
+  "membersOnly": "Only owners of the organization connect and change integrations. You see everything read-only.",
+  "ownersOnly": "Only owners of the organization change the integrations.",
+  "category": {
+    "label": "Category",
+    "all": "All",
+    "code": "Code",
+    "kanban": "Kanban",
+    "chat": "Communication",
+    "observability": "Observability",
+    "docs": "Documentation"
+  },
+  "search": "Search integrations",
+  "connectedGroup": "Connected",
+  "availableGroup": "Available",
+  "connected": "Connected",
+  "notConnected": "Not connected",
+  "connect": "Connect",
+  "noResult": {
+    "title": "No integration with that name",
+    "description": "Try another name or see every category.",
+    "action": "Clear search"
+  },
+  "unknown": {
+    "title": "This integration does not exist",
+    "description": "See the integrations available in the catalog.",
+    "action": "See the catalog"
+  },
+  "back": "Integrations",
+  "about": "About",
+  "can": "What Pitaiya can do",
+  "never": "What it never does",
+  "summary": "Summary",
+  "status": "Status",
+  "since": "Since",
+  "accounts": "Accounts",
+  "repositoryCount_one": "{{count}} repository",
+  "repositoryCount_other": "{{count}} repositories",
+  "accountCount_one": "{{count}} account",
+  "accountCount_other": "{{count}} accounts",
+  "soonAbout": "We are building this integration. Like the others, it will apply to the whole organization.",
+  "ability": {
+    "read": "Read the code of the repositories you choose",
+    "comment": "Comment new debts on pull requests",
+    "check": "Create the debts Check Run on each PR",
+    "createTasks": "Create tasks from debts, in the projects you choose",
+    "readTasks": "Read the status of the tasks linked to debts"
+  },
+  "catalog": {
+    "github": {
+      "summary": "Reads the repositories, comments new debts on PRs and creates the Check Run.",
+      "about": "Pitaiya's GitHub App finds debts in the code of the repositories you choose, comments the new ones on each pull request and creates the debts Check Run. Links to the repository and the file show in the debts table.",
+      "never": "It never writes to your code, opens PRs or merges."
+    },
+    "gitlab": {
+      "summary": "The same debts and comments as GitHub, on GitLab merge requests."
+    },
+    "bitbucket": {
+      "summary": "Debts found in the repositories and commented on pull requests."
+    },
+    "jira": {
+      "summary": "Creates stories and tasks from debts and follows their progress.",
+      "about": "Link debts to Jira stories and subtasks. Progress shows in the Tasks column and, when everything is done, Pitaiya suggests resolving the debt.",
+      "never": "It never changes or deletes tasks that were not linked to a debt."
+    },
+    "linear": {
+      "summary": "Turns debts into issues and shows the progress of each.",
+      "about": "Link debts to Linear issues and sub-issues. Progress shows in the Tasks column of the debts table.",
+      "never": "It never changes or deletes issues that were not linked to a debt."
+    },
+    "trello": {
+      "summary": "Cards created from debts, with progress back in Pitaiya."
+    },
+    "discord": {
+      "summary": "Alerts on critical debts and due dates in a team channel."
+    },
+    "googlechat": {
+      "summary": "Weekly summary and debt alerts in the team space."
+    },
+    "sentry": {
+      "summary": "Errors that repeat become debts, linked to the right service."
+    },
+    "datadog": {
+      "summary": "Monitors and incidents linked to the debts of each service."
+    },
+    "pagerduty": {
+      "summary": "Incidents that point to a debt show next to it."
+    },
+    "notion": {
+      "summary": "Notion reviews and decisions linked to Assessment debts."
+    }
+  },
+  "github": {
+    "connected": "GitHub connected. Choose below what Pitaiya does in each repository.",
+    "refused": "GitHub was not connected. The installation was cancelled or refused on GitHub; nothing changed in the organization.",
+    "connectMore": "Connect another account",
+    "accounts": "Connected accounts",
+    "none": "No GitHub account connected. Connect one so Pitaiya reads the repositories.",
+    "suspended": "Suspended",
+    "suspendedHint": "A suspended installation neither comments nor creates checks. Reactivate the app in the account settings on GitHub.",
+    "accountType": {
+      "user": "Person on GitHub",
+      "organization": "Organization on GitHub"
+    },
+    "disconnect": "Disconnect",
+    "disconnectTitle": "Disconnect from the organization",
+    "disconnectAbout": "Debts already found stay. Pitaiya stops reading the repositories and commenting on PRs.",
+    "disconnectAction": "Disconnect on GitHub"
+  },
+  "repositories": {
+    "title": "Repositories",
+    "none": "No repositories yet. Give the app access to a repository on GitHub for it to show here.",
+    "name": "Repository",
+    "pull_request_comments": "Comment PRs",
+    "check_run": "Check Run",
+    "pull_request_commentsFor": "Comment PRs on {{repository}}",
+    "check_runFor": "Check Run on {{repository}}",
+    "note": "To add or remove a repository, change the app's access on GitHub. The Check Run only blocks merging if it is marked as required in the branch protection.",
+    "saved": "Settings of {{repository}} saved."
+  }
+}

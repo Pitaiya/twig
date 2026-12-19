@@ -1,0 +1,40 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalDependencies": [".env*"],
+  "tasks": {
+    "generate": {
+      "cache": false,
+      "passThroughEnv": ["CONTRACTS_DIR"]
+    },
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
+    "build": {
+      "dependsOn": ["transit"],
+      "env": ["VITE_*"],
+      "outputs": ["dist/**", "out/**", "storybook-static/**"]
+    },
+    "build:e2e": {
+      "dependsOn": ["transit"],
+      "env": ["VITE_*"],
+      "outputs": ["dist-e2e/**", "out/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["transit"]
+    },
+    "test": {
+      "dependsOn": ["transit"],
+      "outputs": []
+    },
+    "e2e": {
+      "dependsOn": ["build:e2e"],
+      "cache": false,
+      "passThroughEnv": ["CI", "DISPLAY", "XAUTHORITY", "TWIG_*"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true,
+      "dependsOn": ["^generate"]
+    }
+  }
+}

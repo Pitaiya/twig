@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>twig — Playground</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Nunito:wght@500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="tokens.css" />
+    <style>
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 64px 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+      }
+      .links {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .links a {
+        color: inherit;
+        text-decoration: none;
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      .links .lucide {
+        color: var(--color-primary-text);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1 class="t-display">twig playground</h1>
+        <p class="muted">Páginas estáticas montadas só a partir do DESIGN.md.</p>
+      </header>
+      <div class="links">
+        <a class="card card-clickable" href="app.html"
+          ><i data-lucide="panel-left"></i>
+          <div>
+            <div class="t-title">App: shell + Débitos técnicos</div>
+            <div class="t-body-sm muted">Sidebar nova, estados de vazio e de erro</div>
+          </div></a
+        >
+        <a class="card card-clickable" href="integrations.html"
+          ><i data-lucide="plug"></i>
+          <div>
+            <div class="t-title">App: Integrações</div>
+            <div class="t-body-sm muted">Catálogo por organização e detalhe do GitHub</div>
+          </div></a
+        >
+        <a class="card card-clickable" href="organization.html"
+          ><i data-lucide="building-2"></i>
+          <div>
+            <div class="t-title">App: Organização</div>
+            <div class="t-body-sm muted">Geral, membros, convites e zona de perigo</div>
+          </div></a
+        >
+        <a class="card card-clickable" href="settings.html"
+          ><i data-lucide="settings"></i>
+          <div>
+            <div class="t-title">App: Configurações</div>
+            <div class="t-body-sm muted">
+              Perfil, preferências, notificações, segurança e privacidade
+            </div>
+          </div></a
+        >
+        <a class="card card-clickable" href="not-found.html"
+          ><i data-lucide="map-pin-off"></i>
+          <div>
+            <div class="t-title">App: Não encontrada e erro</div>
+            <div class="t-body-sm muted">Página que não existe e o app que quebrou</div>
+          </div></a
+        >
+        <a class="card card-clickable" href="components.html"
+          ><i data-lucide="shapes"></i>
+          <div>
+            <div class="t-title">Componentes</div>
+            <div class="t-body-sm muted">Todas as variantes e estados</div>
+          </div></a
+        >
+        <a class="card card-clickable" href="debts.html"
+          ><i data-lucide="list-checks"></i>
+          <div>
+            <div class="t-title">Dívidas</div>
+            <div class="t-body-sm muted">Lista, progresso, diálogo e toast</div>
+          </div></a
+        >
+        <a class="card card-clickable" href="empty.html"
+          ><i data-lucide="sprout"></i>
+          <div>
+            <div class="t-title">Estado vazio</div>
+            <div class="t-body-sm muted">Nenhuma dívida ainda</div>
+          </div></a
+        >
+        <a class="card card-clickable" href="shots.html"
+          ><i data-lucide="palette"></i>
+          <div>
+            <div class="t-title">Shots de cor</div>
+            <div class="t-body-sm muted">Rosa conduz, verde conduz e equilibrado na mesma tela</div>
+          </div></a
+        >
+        <a class="card card-clickable" href="logins.html"
+          ><i data-lucide="log-in"></i>
+          <div>
+            <div class="t-title">Login</div>
+            <div class="t-body-sm muted">Três alternativas: Sementes, Vitrine e Brincalhão</div>
+          </div></a
+        >
+      </div>
+    </div>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons({ attrs: { 'stroke-width': 2.25 } })
+    </script>
+  </body>
+</html>

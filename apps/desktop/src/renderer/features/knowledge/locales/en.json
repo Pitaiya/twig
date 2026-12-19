@@ -1,0 +1,19 @@
+{
+  "panel": "Service {{service}}",
+  "close": "Close service",
+  "documents": "Documents",
+  "none": "No documents.",
+  "missing": "not found",
+  "related": "Relations",
+  "type": { "service": "service", "runbook": "runbook", "interface": "interface" },
+  "outgoing": {
+    "depends_on": "depends on {{service}}",
+    "affects": "affects {{service}}",
+    "documents": "documents {{service}}"
+  },
+  "incoming": {
+    "depends_on": "{{service}} depends on it",
+    "affects": "{{service}} affects it",
+    "documents": "{{service}} documents it"
+  }
+}

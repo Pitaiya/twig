@@ -1,0 +1,58 @@
+{
+  "failure": {
+    "session": "Your session expired. Sign in again to go on.",
+    "server": "We could not finish this now. The problem is on our side; try again in a moment.",
+    "offline": "You are offline. Check the connection and try again."
+  },
+  "load": {
+    "what": {
+      "debts": "your debts",
+      "integrations": "the integrations",
+      "organizations": "your organizations",
+      "members": "the members",
+      "repositories": "the repositories"
+    },
+    "offline": {
+      "title": "You are offline",
+      "description": "When the connection is back, we load {{what}} again.",
+      "waiting": "Waiting for the connection"
+    },
+    "server": {
+      "title": "We could not load {{what}}",
+      "description": "The problem is on our side. Try again in a moment."
+    },
+    "session": {
+      "title": "Your session expired",
+      "description": "To keep you safe, sign in again to pick up where you left off.",
+      "action": "Sign in"
+    }
+  },
+  "soon": {
+    "import": "Importing spreadsheets is not ready yet.",
+    "kanban": "Creating tasks in the kanban is not ready yet.",
+    "link": "Linking kanban tasks is not ready yet.",
+    "assign": "Assigning an owner is not ready yet.",
+    "integration": "This integration is not ready yet.",
+    "renameOrganization": "Renaming the organization is not ready yet.",
+    "deleteOrganization": "Deleting the organization is not ready yet.",
+    "photo": "Changing the photo is not ready yet.",
+    "name": "Saving the name is not ready yet.",
+    "password": "Changing the password is not ready yet.",
+    "sessions": "Signing out of other sessions is not ready yet.",
+    "export": "Exporting your data is not ready yet.",
+    "deleteAccount": "Deleting the account is not ready yet.",
+    "feedback": "Sending feedback is not ready yet.",
+    "docs": "The documentation is not ready yet.",
+    "terms": "The Terms of use are not published yet.",
+    "privacy": "The Privacy policy is not published yet."
+  },
+  "loading": "Loading…",
+  "retry": "Try again",
+  "close": "Close",
+  "cancel": "Cancel",
+  "copy": "Copy",
+  "copied": "Copied.",
+  "save": "Save",
+  "comingSoon": "Coming soon",
+  "ownersOnly": "Only owners of the organization change this."
+}

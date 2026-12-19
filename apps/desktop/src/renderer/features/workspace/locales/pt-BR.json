@@ -1,0 +1,22 @@
+{
+  "title": "Repositórios",
+  "open": "Abrir repositório",
+  "openFailed": "Não foi possível abrir a pasta.",
+  "remove": "Remover {{name}} da lista",
+  "problems_one": "{{count}} problema nos arquivos",
+  "problems_other": "{{count}} problemas nos arquivos",
+  "problem": {
+    "no-manifest": "não há service.yaml",
+    "invalid-yaml": "YAML inválido",
+    "invalid-field": "campo inválido",
+    "duplicate-service": "outro repositório aberto usa este id de serviço",
+    "duplicate-document": "id de documento repetido",
+    "service-mismatch": "o serviço do documento não é o do service.yaml",
+    "unknown-interface": "interface não declarada no service.yaml",
+    "unreadable": "não foi possível ler",
+    "outside-repository": "aponta para fora do repositório",
+    "too-large": "arquivo maior que 1 MB",
+    "not-utf8": "arquivo fora de UTF-8",
+    "too-many": "documentos demais; só os primeiros foram lidos"
+  }
+}

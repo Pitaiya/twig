@@ -1,0 +1,92 @@
+{
+  "title": "Settings",
+  "subtitle": "Of your account. Those of the organization live in Organization.",
+  "tabs": {
+    "label": "Sections",
+    "profile": "Profile",
+    "preferences": "Preferences",
+    "notifications": "Notifications",
+    "privacy": "Security and privacy"
+  },
+  "profile": {
+    "photo": "Photo",
+    "photoAbout": "Shows in the sidebar, among the members and next to who connected each integration.",
+    "upload": "Upload photo",
+    "data": "Your details",
+    "dataAbout": "How the team sees you.",
+    "name": "Name",
+    "email": "E-mail",
+    "emailHint": "Comes from how you sign in and does not change here."
+  },
+  "preferences": {
+    "language": "Language",
+    "languageAbout": "Applies to the interface and, once they exist, to the e-mails.",
+    "languageSaved": "Language changed.",
+    "theme": "Theme",
+    "themeAbout": "twig was born dark. Light comes later.",
+    "dark": "Dark",
+    "light": "Light",
+    "dates": "Dates",
+    "datesAbout": "How due dates show in the debts table.",
+    "short": "Short, with the year only when it is not the current one",
+    "numeric": "Numeric, always with the year",
+    "saved": "Preference saved."
+  },
+  "notifications": {
+    "notYet": "E-mails are not sent yet. Your choices are kept in this browser until then.",
+    "email": "By e-mail",
+    "emailAbout": "To {{email}}, from the organizations you are in.",
+    "saved": "Notifications saved.",
+    "kinds": {
+      "critical": {
+        "title": "New critical debt",
+        "about": "When the scan or someone records a critical debt."
+      },
+      "dueSoon": {
+        "title": "Due date coming",
+        "about": "3 days before the due date of an open debt."
+      },
+      "overdue": { "title": "Overdue debt", "about": "The day after the due date." },
+      "weekly": {
+        "title": "Weekly summary",
+        "about": "Every Monday: what opened, fell due and was resolved."
+      },
+      "organization": {
+        "title": "Organization",
+        "about": "Invitations, people who joined or left and new integrations."
+      }
+    }
+  },
+  "privacy": {
+    "methods": "Ways to sign in",
+    "methodsAbout": "They all lead to the same account, by the same e-mail.",
+    "password": "E-mail and password",
+    "changePassword": "Change password",
+    "google": "Google",
+    "googleAbout": "Sign in with the Google account of the same e-mail",
+    "github": "GitHub",
+    "githubAbout": "Sign in with your GitHub account",
+    "sessions": "Sessions",
+    "sessionsAbout": "Where your account is open right now.",
+    "thisBrowser": "This browser",
+    "browserOn": "{{browser}} on {{system}} · now",
+    "now": "now",
+    "thisSession": "This session",
+    "signOutOthers": "Sign out of every other session",
+    "data": "Your data",
+    "dataAbout": "What Pitaiya keeps about you and what you can take with you.",
+    "export": "Export my data",
+    "exportAbout": "Account, organizations and debts you recorded, in a JSON file sent by e-mail.",
+    "exportAction": "Request export",
+    "terms": "Terms of use",
+    "policy": "Privacy policy",
+    "danger": "Danger zone",
+    "dangerAbout": "It cannot be undone.",
+    "delete": "Delete my account",
+    "deleteAbout": "You leave every organization. If you are the last owner of one, hand it over first.",
+    "deleteAction": "Delete account",
+    "deleteTitle": "Delete your account?",
+    "deleteDescription": "You leave every organization and lose access to the debts. It cannot be undone.",
+    "deleteConfirm": "Type your e-mail to confirm"
+  }
+}

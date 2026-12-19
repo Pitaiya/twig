@@ -1,0 +1,9 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "transit": {
+      "dependsOn": ["generate", "^transit"],
+      "inputs": ["$TURBO_DEFAULT$", "src/generated/**"]
+    }
+  }
+}
